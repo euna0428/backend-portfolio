@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>지출메이트 · 이은아 포트폴리오</title>
+<meta content="이은아 · 신입 백엔드 개발자 포트폴리오. 노트북 추천, 지출메이트, RoadSafe 세 프로젝트에서 직접 만든 서버 기능과 코드를 정리했습니다." name="description"/>
+<meta content="지출메이트 · 이은아" property="og:title"/>
+<meta content="이은아 · 신입 백엔드 개발자 포트폴리오. 노트북 추천, 지출메이트, RoadSafe 세 프로젝트에서 직접 만든 서버 기능과 코드를 정리했습니다." property="og:description"/>
+<meta content="../images/og.jpg" property="og:image"/>
+<meta content="website" property="og:type"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="../images/favicon.png" rel="icon"/>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
+<link href="../css/site4.css" rel="stylesheet"/>
+<link href="../vendor/atom-one-dark.min.css" rel="stylesheet"/>
+</head>
+<body class="detail">
+<header class="gtop" id="gtop">
+<div class="gh-in">
+<a class="brand" href="../index.html">이은아</a>
+<nav aria-label="섹션 이동" class="gnav"><a href="../index.html#profile">소개</a><a href="../index.html#can">문제 해결</a><a href="../index.html#skills">기술</a><a href="../index.html#projects">프로젝트</a></nav>
+<div class="gact"><a class="ghlink" data-cur="ext" href="https://github.com/euna0428" rel="noopener" target="_blank"><img alt="" class="ghi" height="20" src="../vendor/icons/github.svg" width="20"/>GitHub</a></div>
+</div>
+</header>
+<main class="dp">
+<section class="dh"><div class="wrap">
+<a class="back" href="../index.html#projects">프로젝트 목록</a>
+<div class="dtitle"><h1>지출메이트 · 개인 지출·구독 관리 웹서비스</h1><p class="dmeta">K-Digital Training 단기 과정 · 7인 팀<span>2026.03 ~ 2026.06</span></p></div>
+<p class="htag"><span style="--c:#d9650b"><img alt="" height="16" src="../vendor/icons/java.svg" width="16"/>#Java 21</span><span style="--c:#3f8a2a"><img alt="" height="16" src="../vendor/icons/springboot.svg" width="16"/>#Spring Boot</span><span style="--c:#3f8a2a"><img alt="" height="16" src="../vendor/icons/springsecurity.svg" width="16"/>#Spring Security</span><span style="--c:#3f8a2a"><img alt="" height="16" src="../vendor/icons/spring.svg" width="16"/>#Spring Data JPA</span><span style="--c:#b07219">#JSP</span><span style="--c:#a68a00"><img alt="" height="16" src="../vendor/icons/javascript.svg" width="16"/>#JavaScript</span></p>
+<div class="acts"><a class="pill line" href="https://github.com/Seven-Eleven-team/seveneleven" rel="noopener" target="_blank">GitHub 저장소</a></div>
+</div></section>
+<div class="dtabs"><div class="wrap"><a href="#ov">개요</a><a href="#role">내가 한 일</a><a href="#demo">시연 화면</a><a href="#bg">배경과 문제</a><a href="#dec">기술적 의사결정</a><a href="#ai">AI에 건 조건</a><a href="#code">핵심 코드</a><a href="#res">성과와 배운 점</a></div></div>
+<div class="wrap">
+<section class="ds" id="ov"><h2>개요</h2><ul class="sum big rv"><li>지출·저축 기록과 구독 서비스를 한곳에서 관리하는 웹서비스입니다.</li></ul>
+<dl class="meta rv"><div><dt>기간</dt><dd>2026.03 ~ 2026.06</dd></div><div><dt>구분</dt><dd>K-Digital Training 단기 과정</dd></div><div><dt>인원</dt><dd>7인 팀</dd></div><div><dt>역할</dt><dd>PM 겸 백엔드 개발자</dd></div></dl></section>
+<section class="ds" id="role"><h2>내가 한 일</h2><div class="rv"><div class="mo solo"><div><h4>한 일</h4><ul><li>Spring Security로 세션 로그인 구성, BCrypt 비밀번호 암호화, 로그인 인터셉터로 회원 전용 페이지 접근 제어</li><li>회원가입·약관 동의 모달과 이메일 링크 비밀번호 재설정 (30분 만료, 1회용)</li><li>커뮤니티 게시판 (댓글·첨부파일·익명·나이대별 접근 제한)</li><li>관리자 화면(회원·약관·문의·알림) UI 개발</li><li>약관 번호(<code>termId</code>) 기준 수정 API(PUT) 추가</li><li>대시보드 저장 오류의 원인(화면 코드 3곳의 사용자 번호 고정)을 찾아 수정</li><li>마이페이지 전체 오류 수정 (함수명 불일치, 세부 페이지 연결, 달성률 계산 기준, 말투 값 저장)</li></ul></div></div></div></section>
+<section class="ds" id="demo"><h2>시연 화면</h2><div class="demo rv">
+<div class="dv"><video controls="" data-auto="" muted="" playsinline="" poster="../images/poster_sm.jpg" preload="metadata" src="../media/sm_demo.mp4"></video></div>
+<aside class="chap"><ol><li><button data-t="2" type="button"><span>메인 화면</span><em>0:02</em></button></li><li><button data-t="4.6" type="button"><span>기능 카드</span><em>0:04</em></button></li><li><button data-t="40.7" type="button"><span>로그인 · 회원가입</span><em>0:40</em></button></li><li><button data-t="49.5" type="button"><span>약관 동의</span><em>0:49</em></button></li><li><button data-t="77.8" type="button"><span>회원가입 정보 입력</span><em>1:17</em></button></li><li><button data-t="119.7" type="button"><span>비밀번호 찾기</span><em>1:59</em></button></li><li><button data-t="153.3" type="button"><span>로그인</span><em>2:33</em></button></li><li><button data-t="243.6" type="button"><span>나이대별 게시판</span><em>4:03</em></button></li><li><button data-t="288.9" type="button"><span>관리자 로그인</span><em>4:48</em></button></li><li><button data-t="337.2" type="button"><span>회원·약관 관리</span><em>5:37</em></button></li><li><button data-t="353.1" type="button"><span>약관 수정</span><em>5:53</em></button></li></ol></aside>
+</div><div class="shots"><figure class="shot rv"><img alt="로그인 모달" data-zoom="" loading="lazy" src="../images/sm_login.jpg"/><figcaption>로그인 모달</figcaption></figure><figure class="shot rv"><img alt="약관 동의" data-zoom="" loading="lazy" src="../images/sm_terms.jpg"/><figcaption>약관 동의</figcaption></figure><figure class="shot rv"><img alt="비밀번호 재설정 메일 요청" data-zoom="" loading="lazy" src="../images/sm_findpw.jpg"/><figcaption>비밀번호 재설정 메일 요청</figcaption></figure><figure class="shot rv"><img alt="다른 나이대 게시판 댓글 제한" data-zoom="" loading="lazy" src="../images/sm_age_block.jpg"/><figcaption>다른 나이대 게시판 댓글 제한</figcaption></figure><figure class="shot rv"><img alt="게시글 상세·댓글" data-zoom="" loading="lazy" src="../images/sm_detail.jpg"/><figcaption>게시글 상세·댓글</figcaption></figure><figure class="shot rv"><img alt="게시글 작성·사진 첨부" data-zoom="" loading="lazy" src="../images/sm_write.jpg"/><figcaption>게시글 작성·사진 첨부</figcaption></figure><figure class="shot rv"><img alt="관리자 메인" data-zoom="" loading="lazy" src="../images/sm_admin.jpg"/><figcaption>관리자 메인</figcaption></figure><figure class="shot rv"><img alt="회원 관리" data-zoom="" loading="lazy" src="../images/sm_admin_users.jpg"/><figcaption>회원 관리</figcaption></figure><figure class="shot rv"><img alt="활동 로그" data-zoom="" loading="lazy" src="../images/sm_admin_audit.jpg"/><figcaption>활동 로그</figcaption></figure></div></section>
+<section class="ds" id="bg"><h2>배경과 문제</h2><div class="prose rv"><p>7인 팀이 기능을 나눠 만들었고, 저는 회원 기능과 관리자 화면을 맡았습니다. 마감 직전에는 팀 기능의 작동 여부와 오류 위치를 마지막에 점검했습니다.</p></div></section>
+<section class="ds" id="dec"><h2>기술적 의사결정</h2><article class="case rv"><h3>두 계정에서만 저장되던 대시보드</h3><p class="when">2026.06.10</p>
+<dl class="cdl"><dt>상황</dt><dd><p>마감 직전, 지출·저축·목표가 제 계정을 포함한 두 계정에서만 저장되고, 나머지 계정으로 하면 대시보드에 나오지 않았습니다.</p></dd><dt>정한 기준</dt><dd><p>원인을 확정하기 전에는 코드를 고치지 않는다. AI가 첫 답에서 준 수정 코드는 적용하지 않고, 관련 파일을 모두 확인한 뒤 고치기로 순서를 정했습니다.</p></dd><dt>결정</dt><dd><p><code>dashboard.js</code> 369·642·818줄의 <code>userId: 1</code> 하드코딩이 원인이었습니다. 저장은 늘 1번 사용자로, 조회는 로그인한 사용자 기준으로 하고 있었습니다. 화면 값을 고치는 대신, 서버가 로그인 세션에서 사용자를 꺼내 저장하도록 바꿨습니다.</p></dd><dt>결과</dt><dd><p><code>ExpenseController</code>와 <code>GoalController</code>가 화면이 보낸 값을 쓰지 않고 로그인 세션의 사용자로 저장합니다. 2026년 6월 11일 팀 코드에 반영됐습니다.</p></dd></dl><p class="more"><a href="s-debug.html#d1">전체 과정 보기</a></p></article>
+<article class="case rv"><h3>약관 번호 기준 수정 API</h3><p class="when">2026.06.07</p>
+<dl class="cdl"><dt>상황</dt><dd><p>관리자 약관 목록에는 새 버전 등록만 있어서, 이미 있는 약관 내용을 고칠 수 없었습니다.</p></dd><dt>비교한 방법</dt><dd><ul><li>약관 종류(<code>termType</code>)로 찾아 수정: 같은 종류의 약관이 여러 버전이면 어느 것을 고칠지 정할 수 없음</li><li>약관 번호(<code>termId</code>)로 찾아 수정: 버전이 여러 개여도 정확히 하나만 고칠 수 있음</li></ul></dd><dt>결정</dt><dd><p>약관 번호 기준으로 수정 API를 새로 만들었습니다. 버튼 이름은 <code>admin-terms.js</code>에서 만들어지고 있어서 그쪽을 고쳤습니다.</p></dd><dt>확인</dt><dd><ul><li>컨트롤러에 <code>PUT /{termId}</code>를 추가하고 서비스에 수정 메서드를 맞춰 넣음</li><li>약관 수정 버튼을 누르면 저장된 내용이 불러와지고, 수정 후 같은 약관이 바뀌는 것 확인</li></ul></dd><dt>결과</dt><dd><p>약관 수정 API(<code>PUT /api/admin/terms/{termId}</code>)가 2026년 6월 8일 팀 코드에 반영됐습니다.</p></dd></dl></article></section><section class="ds" id="ai"><h2>AI에 건 조건</h2><div class="aprompt rv"><ul><li><span class="ak">원인 확정 전 수정 보류</span><span class="aq">수정안은 아직 적용하지 않는다. 원인 후보와 각 후보를 확인할 방법부터 알려 줘.</span><span class="ar">원인 후보 5개를 하나씩 지워, 화면 코드 3곳의 고정된 사용자 ID로 확정</span></li><li><span class="ak">수정 영향 범위 확인</span><span class="aq">이 수정이 들어가면 어떤 계층과 기능까지 바뀌는지 먼저 정리해 줘. 화면을 먼저 고치고 서비스 계층은 그다음에 고친다.</span><span class="ar">화면 파일 3개를 먼저 고치고 서비스 계층을 수정해 마이페이지 오류 해결</span></li><li><span class="ak">원인·수정 내용 정리</span><span class="aq">지금까지 수정한 내용을 원인, 수정 전후, 확인 방법 순서로 정리해 줘.</span><span class="ar">정리한 내용을 트러블슈팅 문서로 남김</span></li></ul></div></section>
+<section class="ds" id="code"><h2>핵심 코드</h2><article class="feat rv" id="f-reset"><header><h3>이메일 링크 비밀번호 재설정</h3><span class="fc">파일 1개 · 131줄</span></header><p>가입 이메일로 토큰이 담긴 링크를 보냅니다. 토큰은 30분이 지나거나 한 번 쓰면 더는 쓸 수 없고, 가입하지 않은 이메일을 넣어도 따로 오류를 보여 주지 않아 회원 여부를 밖에서 알 수 없습니다.</p><div class="cb"><div class="cbh"><b>PasswordResetService.java · 만료·사용 여부 검사와 1회용 처리</b><span class="ln">L114–125</span><a href="https://github.com/Seven-Eleven-team/seveneleven/blob/main/src/main/java/com/bu/jichulmate/service/PasswordResetService.java#L114-L125" rel="noopener" target="_blank">GitHub ↗</a></div><pre><code class="language-java">        if (resetToken.isUsed()) {
+            throw new IllegalArgumentException("이미 사용된 재설정 링크입니다.");
+        }
+
+        if (resetToken.isExpired()) {
+            throw new IllegalArgumentException("재설정 링크가 만료되었습니다.");
+        }
+
+        User user = resetToken.getUser();
+        user.setPassword(passwordEncoder.encode(trimmedPassword));
+
+        resetToken.markUsed();</code></pre></div><div class="files"><details class="file" data-lang="java" data-src="../code/spendmate/src/main/java/com/bu/jichulmate/service/PasswordResetService.java.txt"><summary><span class="fn">PasswordResetService.java</span><span class="fp">src/main/java/com/bu/jichulmate/service</span><span class="fl">131줄</span><a class="gh" href="https://github.com/Seven-Eleven-team/seveneleven/blob/main/src/main/java/com/bu/jichulmate/service/PasswordResetService.java" rel="noopener" target="_blank">GitHub ↗</a></summary><div class="fbody"><div class="loading">코드를 불러오는 중…</div></div></details></div></article></section>
+<section class="ds" id="res"><h2>성과와 배운 점</h2><ul class="nums rv"><li><b><span class="cnt" data-to="3">3</span>곳</b><span><code>dashboard.js</code>의 <code>userId: 1</code> 하드코딩을 찾아 원인 확정</span></li><li><b><span class="cnt" data-to="2">2</span>개</b><span>세션 기준으로 바꾼 컨트롤러 (지출·목표)</span></li><li><b><span class="cnt" data-to="30">30</span>분</b><span>재설정 링크 만료 시간</span></li></ul><div class="prose rv"><p>AI가 처음 준 수정 코드를 바로 붙이지 않고 원인을 먼저 확정해, 저장과 조회 기준을 한 번에 맞췄습니다.</p></div>
+<nav class="pn"><a href="laptop.html"><small>이전</small>노트북 추천</a><a class="nx" href="roadsafe.html"><small>다음</small>RoadSafe</a></nav></section>
+</div>
+</main>
+<footer class="gf"><div class="wrap"><b>이은아</b><a href="https://github.com/euna0428" rel="noopener" target="_blank">GitHub</a><span>© 2026</span></div></footer>
+<div aria-label="이미지 크게 보기" aria-modal="true" class="lb" id="lb" role="dialog"><figure><img alt="" id="lb-img"/><figcaption id="lb-cap"></figcaption></figure></div>
+<script src="../vendor/highlight.min.js"></script><script src="../vendor/kotlin.min.js"></script>
+<script src="../js/site4.js"></script>
+<script defer="" src="../js/spy.js"></script><script defer="" src="../js/lines.js"></script></body></html>

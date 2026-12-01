@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>REST API 입력 검증과 예외 응답 · 이은아 포트폴리오</title>
+<meta content="이은아 · 신입 백엔드 개발자 포트폴리오. 노트북 추천, 지출메이트, RoadSafe 세 프로젝트에서 직접 만든 서버 기능과 코드를 정리했습니다." name="description"/>
+<meta content="REST API 입력 검증과 예외 응답 · 이은아" property="og:title"/>
+<meta content="이은아 · 신입 백엔드 개발자 포트폴리오. 노트북 추천, 지출메이트, RoadSafe 세 프로젝트에서 직접 만든 서버 기능과 코드를 정리했습니다." property="og:description"/>
+<meta content="../images/og.jpg" property="og:image"/>
+<meta content="website" property="og:type"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="../images/favicon.png" rel="icon"/>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
+<link href="../css/site4.css" rel="stylesheet"/>
+<link href="../vendor/atom-one-dark.min.css" rel="stylesheet"/>
+</head>
+<body class="detail">
+<header class="gtop" id="gtop">
+<div class="gh-in">
+<a class="brand" href="../index.html">이은아</a>
+<nav aria-label="섹션 이동" class="gnav"><a href="../index.html#profile">소개</a><a href="../index.html#can">문제 해결</a><a href="../index.html#skills">기술</a><a href="../index.html#projects">프로젝트</a></nav>
+<div class="gact"><a class="ghlink" data-cur="ext" href="https://github.com/euna0428" rel="noopener" target="_blank"><img alt="" class="ghi" height="20" src="../vendor/icons/github.svg" width="20"/>GitHub</a></div>
+</div>
+</header>
+<main class="dp">
+<section class="dh"><div class="wrap">
+<a class="back" href="../index.html#can">문제 해결 기록</a>
+<div class="dtitle"><h1>REST API 입력 검증과 예외 응답</h1><p class="dmeta">2026.03 ~ 2026.06 · 노트북 추천</p></div>
+<p class="htag"><span style="--c:#3776ab"><img alt="" height="16" src="../vendor/icons/python.svg" width="16"/>#Python</span><span style="--c:#00897b"><img alt="" height="16" src="../vendor/icons/fastapi.svg" width="16"/>#FastAPI</span><span style="--c:#c2185b"><img alt="" height="16" src="../vendor/icons/pydantic.svg" width="16"/>#Pydantic</span></p>
+<div class="acts"><a class="pill line" href="laptop.html">노트북 추천 프로젝트 보기</a></div>
+</div></section>
+<div class="dtabs"><div class="wrap"><a href="#why">문제</a><a href="#a1">API 계층 분리</a><a href="#a2">422·404 응답</a></div></div>
+<div class="wrap skp"><section class="ds" id="why"><h2>문제</h2><div class="prose rv">
+<p>노트북 추천은 처음에 터미널에서만 돌아가는 Python 프로그램이었습니다. 학과·예산·운영체제·우선순위를 넣으면 노트북 5개를 점수와 함께 골라 줍니다. 웹에서 쓰려면 API가 필요했는데, 화면에 맞춰 코드를 새로 짜다 보면 점수 계산까지 바뀔 수 있었습니다.</p></div></section><section class="ds" id="a1"><article class="case rv"><h3>추천 로직 유지, API 계층 분리</h3><p class="when">2026.03 ~ 2026.06 · 노트북 추천</p><dl class="cdl"><dt>해결과 이유</dt><dd><p>화면에 맞춰 추천 로직까지 새로 짜는 방법과, 기존 추천 함수는 그대로 두고 요청 처리만 새로 쓰는 방법을 비교했습니다. 앞의 방법은 점수가 달라져도 알아채기 어렵습니다. 그래서 추천 로직은 <code>recommender.py</code>에 그대로 두고, <code>main.py</code>는 요청값 검사와 응답만 맡게 나눴습니다.</p></dd><dt>검증 결과</dt><dd><p class="baline"><s>터미널 결과</s><i>→</i><b>웹 API 결과 동일</b></p><ul><li>학과·예산·우선순위·운영체제 조합으로 추천 규칙 7,227건을 돌려 결과 대조</li><li>터미널 버전과 웹 백엔드가 읽는 CSV 위치가 달라, 데이터 경로와 컬럼 연결을 하나씩 대조</li><li>요청마다 CSV를 다시 읽지 않도록 데이터 읽는 함수에 <code>lru_cache(maxsize=1)</code> 적용</li></ul></dd></dl></article></section><section class="ds" id="a2"><article class="case rv"><h3>Pydantic 검증과 422·404 응답</h3><p class="when">2026.03 ~ 2026.06 · 노트북 추천</p><dl class="cdl"><dt>해결</dt><dd><p>형식이 틀린 값은 추천 함수까지 가기 전에 막고, 형식은 맞지만 데이터에 없는 학과는 추천 함수가 판단하게 나눴습니다.</p><ul><li>요청 본문은 Pydantic 모델로 검사: 예산 30만~600만 원, 우선순위·운영체제는 정해진 값만, 추천 개수 1~10개</li><li>범위를 벗어나거나 형식이 틀리면 FastAPI가 422로 응답</li><li>없는 학과는 추천 함수가 <code>ValueError</code>를 내고, API에서 404로 바꿔 응답</li></ul></dd><dt>검증 결과</dt><dd><p><code>/api/health</code>, <code>/api/departments</code>, <code>/api/laptops</code>, <code>/api/recommend</code>를 직접 호출해 정상 응답과 404·422 응답을 확인했습니다.</p></dd></dl><div class="cb"><div class="cbh"><b>main.py · 요청값 검사</b><span class="ln">L18–25</span><a href="https://github.com/euna0428/Python_laptop_recommender_project/blob/main/backend/app/main.py#L18-L25" rel="noopener" target="_blank">GitHub ↗</a></div><pre><code class="language-python">class RecommendRequest(BaseModel):
+    member: MemberInput = Field(default_factory=MemberInput)
+    department: str
+    budget: int = Field(ge=300000, le=6000000)
+    priorities: list[Literal["price", "performance", "weight"]] = ["price"]
+    os: Literal["windows", "macos", "freedos", "any"] = "any"
+    canInstallWindows: bool = False
+    limit: int = Field(default=5, ge=1, le=10)</code></pre></div></article></section><nav class="pn"><a href="s-auth.html"><small>이전</small>인증과 비밀번호 재설정 보안</a><a class="nx" href="s-fallback.html"><small>다음</small>외부 API 장애 대응</a></nav></div>
+</main>
+<footer class="gf"><div class="wrap"><b>이은아</b><a href="https://github.com/euna0428" rel="noopener" target="_blank">GitHub</a><span>© 2026</span></div></footer>
+<div aria-label="이미지 크게 보기" aria-modal="true" class="lb" id="lb" role="dialog"><figure><img alt="" id="lb-img"/><figcaption id="lb-cap"></figcaption></figure></div>
+<script src="../vendor/highlight.min.js"></script><script src="../vendor/kotlin.min.js"></script>
+<script src="../js/site4.js"></script>
+<script defer="" src="../js/spy.js"></script><script defer="" src="../js/lines.js"></script></body></html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Docker·nginx 배포 · 이은아 포트폴리오</title>
+<meta content="이은아 · 신입 백엔드 개발자 포트폴리오. 노트북 추천, 지출메이트, RoadSafe 세 프로젝트에서 직접 만든 서버 기능과 코드를 정리했습니다." name="description"/>
+<meta content="Docker·nginx 배포 · 이은아" property="og:title"/>
+<meta content="이은아 · 신입 백엔드 개발자 포트폴리오. 노트북 추천, 지출메이트, RoadSafe 세 프로젝트에서 직접 만든 서버 기능과 코드를 정리했습니다." property="og:description"/>
+<meta content="../images/og.jpg" property="og:image"/>
+<meta content="website" property="og:type"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="../images/favicon.png" rel="icon"/>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
+<link href="../css/site4.css" rel="stylesheet"/>
+<link href="../vendor/atom-one-dark.min.css" rel="stylesheet"/>
+</head>
+<body class="detail">
+<header class="gtop" id="gtop">
+<div class="gh-in">
+<a class="brand" href="../index.html">이은아</a>
+<nav aria-label="섹션 이동" class="gnav"><a href="../index.html#profile">소개</a><a href="../index.html#can">문제 해결</a><a href="../index.html#skills">기술</a><a href="../index.html#projects">프로젝트</a></nav>
+<div class="gact"><a class="ghlink" data-cur="ext" href="https://github.com/euna0428" rel="noopener" target="_blank"><img alt="" class="ghi" height="20" src="../vendor/icons/github.svg" width="20"/>GitHub</a></div>
+</div>
+</header>
+<main class="dp">
+<section class="dh"><div class="wrap">
+<a class="back" href="../index.html#can">문제 해결 기록</a>
+<div class="dtitle"><h1>Docker·nginx 배포</h1><p class="dmeta">2026.11 · 노트북 추천</p></div>
+<p class="htag"><span style="--c:#e95420"><img alt="" height="16" src="../vendor/icons/ubuntu.svg" width="16"/>#Linux (Ubuntu)</span><span style="--c:#1d63ed"><img alt="" height="16" src="../vendor/icons/docker.svg" width="16"/>#Docker</span><span style="--c:#009639"><img alt="" height="16" src="../vendor/icons/nginx.svg" width="16"/>#nginx</span></p>
+<div class="acts"><a class="pill line" href="laptop.html">노트북 추천 프로젝트 보기</a></div>
+</div></section>
+<div class="dtabs"><div class="wrap"><a href="#why">목표</a><a href="#l1">구성</a><a href="#l2">배포 오류</a><a href="#l3">검증 결과</a></div></div>
+<div class="wrap skp"><section class="ds" id="why"><h2>목표</h2><div class="prose rv">
+<p>Vercel은 서버 관리를 대신해 줘서, 서버가 어떻게 뜨고 요청을 받는지 볼 일이 없었습니다. 그래서 Vercel에 올려 둔 노트북 추천 서비스를 Ubuntu(WSL2)에서 Docker Compose와 nginx로 직접 띄웠습니다.</p>
+<p>목표는 명령어로 서버를 띄우고, 접속 기록을 읽고, 재시작 뒤 컨테이너가 다시 올라오는지 확인하는 것이었습니다.</p></div></section><section class="ds" id="l1"><article class="case rv"><h3>구성</h3><p class="when">2026.11 · Ubuntu 24.04 (WSL2)</p><dl class="cdl"><dt>설정</dt><dd><ul><li>API 서버(FastAPI)와 화면(React 빌드 결과를 nginx가 제공)을 컨테이너 2개로 나눠 <code>docker compose up</code> 한 번으로 실행</li><li>nginx는 <code>/api</code> 요청만 API 서버로 넘기고, 그 밖의 주소는 <code>index.html</code>로 돌려 새로고침해도 화면이 열리게 설정</li><li>API 서버는 30초마다 <code>/api/health</code>로 상태를 점검하고, 꺼지면 다시 켜지도록 <code>restart: unless-stopped</code> 설정</li></ul></dd></dl></article></section><section class="ds" id="l2"><h2>배포 오류 4건</h2><ol class="trb rv"><li><b>PowerShell에서 docker 명령이 오류</b><dl><dt>증상</dt><dd>docker 명령이 npipe 연결 오류를 냈습니다.</dd><dt>원인</dt><dd>Windows 쪽 Docker Desktop이 꺼져 있었습니다.</dd><dt>해결</dt><dd>Docker Desktop 대신 <code>wsl -d Ubuntu-24.04</code>로 Ubuntu에 들어가 그 안의 Docker로 실행했습니다.</dd></dl></li><li><b>저장소가 시스템 폴더에 받아짐</b><dl><dt>증상</dt><dd>받은 저장소가 <code>/mnt/c/WINDOWS/system32</code> 아래에 있었습니다.</dd><dt>원인</dt><dd>WSL을 Windows 시스템 폴더에서 열어, 현재 위치가 그대로 이어졌습니다.</dd><dt>해결</dt><dd><code>cd ~</code>로 Linux 홈 폴더로 옮긴 뒤 다시 받았습니다.</dd></dl></li><li><b>git clone 실패</b><dl><dt>증상</dt><dd>폴더를 지우고 다시 받으려는데 clone이 실패했습니다.</dd><dt>원인</dt><dd>터미널이 아직 지운 폴더 안에 있었습니다.</dd><dt>해결</dt><dd>홈으로 나온 뒤 다시 실행했습니다.</dd></dl></li><li><b>buildx 플러그인 누락</b><dl><dt>증상</dt><dd><code>docker compose up --build</code>가 buildx가 없다며 멈췄습니다.</dd><dt>원인</dt><dd>Ubuntu에 설치한 Docker에 buildx 플러그인이 빠져 있었습니다.</dd><dt>해결</dt><dd><code>docker-buildx</code>를 설치하고 다시 빌드했습니다.</dd></dl></li></ol></section><section class="ds" id="l3"><article class="case rv"><h3>검증 결과</h3><p class="when">2026.11 · Ubuntu 24.04 (WSL2)</p><dl class="cdl"><dt>확인</dt><dd><ul><li><code>docker compose ps</code>에서 api 컨테이너가 healthy인지 확인</li><li>curl로 <code>/api/health</code>를 불러 <code>{"status":"ok"}</code> 응답 확인</li><li>브라우저에서 추천을 받은 뒤 nginx 접속 기록에서 <code>POST /api/recommend 200</code> 확인</li><li>API 서버만 재시작한 뒤 컨테이너가 다시 올라오는 것 확인</li></ul></dd></dl><figure class="term"><figcaption><i></i><i></i><i></i><span>Ubuntu 24.04 (WSL2) · ~/python_laptop_recommender_project</span></figcaption><pre><span class="tp">$</span> <b>docker --version</b>
+Docker version 29.1.3, build 29.1.3-0ubuntu3~24.04.2
+<span class="tp">$</span> <b>git clone https://github.com/euna0428/python_laptop_recommender_project.git</b>
+<span class="tp">$</span> <b>cd python_laptop_recommender_project/</b>
+<span class="tp">$</span> <b>ls deploy</b>
+api.Dockerfile  nginx.conf  web.Dockerfile
+<span class="tp">$</span> <b>docker compose up -d --build</b>
+[+] Building 67.2s (27/27) FINISHED
+<span class="tm">…</span>
+<span class="tk"> ✔ Container python_laptop_recommender_project-api-1  Start...</span>
+<span class="tk"> ✔ Container python_laptop_recommender_project-web-1  Start...</span>
+<span class="tp">$</span> <b>docker compose ps</b>
+SERVICE   STATUS                    PORTS
+<span class="tk">api       Up 39 seconds (healthy)   8000/tcp</span>
+web       Up 39 seconds             0.0.0.0:80-&gt;80/tcp
+<span class="tp">$</span> <b>curl localhost/api/health</b>
+<span class="tk">{"status":"ok"}</span>
+<span class="tp">$</span> <b>docker compose logs --tail 10 web</b>
+web-1  | 172.18.0.1 - - [16/Nov/2026:16:20:04 +0000] "GET /api/departments HTTP/1.1" 200 3493 …
+web-1  | 172.18.0.1 - - [16/Nov/2026:16:20:27 +0000] "POST /api/recommend HTTP/1.1" 200 7386 …
+web-1  | 172.18.0.1 - - [16/Nov/2026:16:21:03 +0000] "GET /api/health HTTP/1.1" 200 15 "-" "curl/8.5.0"
+<span class="tp">$</span> <b>docker compose restart api</b>
+<span class="tk"> ✔ Container python_laptop_recommender_project-api-1  Start...</span>
+<span class="tp">$</span> <b>docker compose ps</b>
+SERVICE   STATUS                            PORTS
+<span class="tk">api       Up 8 seconds (health: starting)   8000/tcp</span>
+web       Up 3 minutes                      0.0.0.0:80-&gt;80/tcp</pre></figure></article></section><nav class="pn"><a href="s-fallback.html"><small>이전</small>외부 API 장애 대응</a></nav></div>
+</main>
+<footer class="gf"><div class="wrap"><b>이은아</b><a href="https://github.com/euna0428" rel="noopener" target="_blank">GitHub</a><span>© 2026</span></div></footer>
+<div aria-label="이미지 크게 보기" aria-modal="true" class="lb" id="lb" role="dialog"><figure><img alt="" id="lb-img"/><figcaption id="lb-cap"></figcaption></figure></div>
+<script src="../vendor/highlight.min.js"></script><script src="../vendor/kotlin.min.js"></script>
+<script src="../js/site4.js"></script>
+<script defer="" src="../js/spy.js"></script><script defer="" src="../js/lines.js"></script></body></html>

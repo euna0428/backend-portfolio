@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>인증과 비밀번호 재설정 보안 · 이은아 포트폴리오</title>
+<meta content="이은아 · 신입 백엔드 개발자 포트폴리오. 노트북 추천, 지출메이트, RoadSafe 세 프로젝트에서 직접 만든 서버 기능과 코드를 정리했습니다." name="description"/>
+<meta content="인증과 비밀번호 재설정 보안 · 이은아" property="og:title"/>
+<meta content="이은아 · 신입 백엔드 개발자 포트폴리오. 노트북 추천, 지출메이트, RoadSafe 세 프로젝트에서 직접 만든 서버 기능과 코드를 정리했습니다." property="og:description"/>
+<meta content="../images/og.jpg" property="og:image"/>
+<meta content="website" property="og:type"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="../images/favicon.png" rel="icon"/>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
+<link href="../css/site4.css" rel="stylesheet"/>
+<link href="../vendor/atom-one-dark.min.css" rel="stylesheet"/>
+</head>
+<body class="detail">
+<header class="gtop" id="gtop">
+<div class="gh-in">
+<a class="brand" href="../index.html">이은아</a>
+<nav aria-label="섹션 이동" class="gnav"><a href="../index.html#profile">소개</a><a href="../index.html#can">문제 해결</a><a href="../index.html#skills">기술</a><a href="../index.html#projects">프로젝트</a></nav>
+<div class="gact"><a class="ghlink" data-cur="ext" href="https://github.com/euna0428" rel="noopener" target="_blank"><img alt="" class="ghi" height="20" src="../vendor/icons/github.svg" width="20"/>GitHub</a></div>
+</div>
+</header>
+<main class="dp">
+<section class="dh"><div class="wrap">
+<a class="back" href="../index.html#can">문제 해결 기록</a>
+<div class="dtitle"><h1>인증과 비밀번호 재설정 보안</h1><p class="dmeta">2026.03 ~ 2026.06 · 지출메이트</p></div>
+<p class="htag"><span style="--c:#3f8a2a"><img alt="" height="16" src="../vendor/icons/springsecurity.svg" width="16"/>#Spring Security</span><span style="--c:#3f8a2a"><img alt="" height="16" src="../vendor/icons/springboot.svg" width="16"/>#Spring Boot</span><span style="--c:#d9650b"><img alt="" height="16" src="../vendor/icons/java.svg" width="16"/>#Java 21</span></p>
+<div class="acts"><a class="pill line" href="spendmate.html">지출메이트 프로젝트 보기</a></div>
+</div></section>
+<div class="dtabs"><div class="wrap"><a href="#why">문제</a><a href="#r1">토큰 만료</a><a href="#r2">이전 토큰 삭제</a><a href="#r3">접근 제어</a></div></div>
+<div class="wrap skp"><section class="ds" id="why"><h2>문제</h2><div class="prose rv">
+<p>비밀번호 재설정은 메일로 받은 링크 하나로 비밀번호를 바꾸는 기능이라, 링크만 있으면 누구든 바꿀 수 있습니다. 회원 전용 페이지도 로그인하지 않은 사용자가 주소를 직접 입력해 들어오는 경우를 막아야 했습니다.</p></div></section><section class="ds" id="r1"><article class="case rv"><h3>토큰 30분 만료와 1회용 처리</h3><p class="when">2026.03 ~ 2026.06 · 지출메이트</p><dl class="cdl"><dt>위험</dt><dd><p>만료나 사용 처리가 없으면, 새어 나간 링크 하나로 비밀번호를 몇 번이든 바꿀 수 있습니다.</p></dd><dt>해결</dt><dd><ul><li>링크마다 무작위 토큰(UUID)을 만들고 30분이 지나면 만료</li><li>비밀번호를 바꾸는 순간 토큰을 사용 처리해 같은 링크로 두 번 바꿀 수 없게 함</li><li>새 비밀번호는 8자 이상, 확인 값과 같은지 검사한 뒤 BCrypt로 암호화해 저장</li></ul></dd></dl><div class="cb"><div class="cbh"><b>PasswordResetService.java · 사용·만료 검사</b><span class="ln">L114–125</span><a href="https://github.com/Seven-Eleven-team/seveneleven/blob/main/src/main/java/com/bu/jichulmate/service/PasswordResetService.java#L114-L125" rel="noopener" target="_blank">GitHub ↗</a></div><pre><code class="language-java">        if (resetToken.isUsed()) {
+            throw new IllegalArgumentException("이미 사용된 재설정 링크입니다.");
+        }
+
+        if (resetToken.isExpired()) {
+            throw new IllegalArgumentException("재설정 링크가 만료되었습니다.");
+        }
+
+        User user = resetToken.getUser();
+        user.setPassword(passwordEncoder.encode(trimmedPassword));
+
+        resetToken.markUsed();</code></pre></div></article></section><section class="ds" id="r2"><article class="case rv"><h3>이전 토큰 삭제와 가입 여부 숨김</h3><p class="when">2026.03 ~ 2026.06 · 지출메이트</p><dl class="cdl"><dt>위험</dt><dd><p>요청할 때마다 링크가 쌓이면 살아 있는 링크가 여러 개가 됩니다. 가입하지 않은 이메일에 다른 오류를 보여 주면, 이메일을 하나씩 넣어 보며 회원 여부를 알아낼 수 있습니다.</p></dd><dt>해결</dt><dd><ul><li>새 링크를 만들기 전에 같은 사용자의 이전 재설정 토큰을 지워, 마지막 링크 하나만 동작하게 함</li><li>가입하지 않은 이메일을 넣어도 같은 화면을 보여 줘 회원 여부가 드러나지 않게 함</li></ul></dd></dl></article></section><section class="ds" id="r3"><article class="case rv"><h3>로그인 인터셉터 접근 제어</h3><p class="when">2026.03 ~ 2026.06 · 지출메이트</p><dl class="cdl"><dt>위험</dt><dd><p>마이페이지, 대시보드, 구독, 글쓰기는 로그인한 사용자만 써야 합니다. 화면에서 버튼만 숨기면 주소를 직접 입력해 들어올 수 있습니다.</p></dd><dt>해결</dt><dd><ul><li>회원 전용 주소는 로그인 인터셉터가 먼저 세션을 확인</li><li>페이지 요청은 로그인 화면으로 보내면서 원래 가려던 주소를 붙여, 로그인 뒤 그 페이지로 돌아가게 함</li><li>화면 스크립트가 보낸 요청(AJAX)은 로그인 화면 대신 401과 JSON 메시지로 응답</li></ul></dd></dl></article></section><nav class="pn"><a href="s-debug.html"><small>이전</small>오류 원인 추적과 데이터 정합성</a><a class="nx" href="s-api.html"><small>다음</small>REST API 입력 검증과 예외 응답</a></nav></div>
+</main>
+<footer class="gf"><div class="wrap"><b>이은아</b><a href="https://github.com/euna0428" rel="noopener" target="_blank">GitHub</a><span>© 2026</span></div></footer>
+<div aria-label="이미지 크게 보기" aria-modal="true" class="lb" id="lb" role="dialog"><figure><img alt="" id="lb-img"/><figcaption id="lb-cap"></figcaption></figure></div>
+<script src="../vendor/highlight.min.js"></script><script src="../vendor/kotlin.min.js"></script>
+<script src="../js/site4.js"></script>
+<script defer="" src="../js/spy.js"></script><script defer="" src="../js/lines.js"></script></body></html>

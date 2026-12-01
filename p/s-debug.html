@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>오류 원인 추적과 데이터 정합성 · 이은아 포트폴리오</title>
+<meta content="이은아 · 신입 백엔드 개발자 포트폴리오. 노트북 추천, 지출메이트, RoadSafe 세 프로젝트에서 직접 만든 서버 기능과 코드를 정리했습니다." name="description"/>
+<meta content="오류 원인 추적과 데이터 정합성 · 이은아" property="og:title"/>
+<meta content="이은아 · 신입 백엔드 개발자 포트폴리오. 노트북 추천, 지출메이트, RoadSafe 세 프로젝트에서 직접 만든 서버 기능과 코드를 정리했습니다." property="og:description"/>
+<meta content="../images/og.jpg" property="og:image"/>
+<meta content="website" property="og:type"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="../images/favicon.png" rel="icon"/>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
+<link href="../css/site4.css" rel="stylesheet"/>
+<link href="../vendor/atom-one-dark.min.css" rel="stylesheet"/>
+</head>
+<body class="detail">
+<header class="gtop" id="gtop">
+<div class="gh-in">
+<a class="brand" href="../index.html">이은아</a>
+<nav aria-label="섹션 이동" class="gnav"><a href="../index.html#profile">소개</a><a href="../index.html#can">문제 해결</a><a href="../index.html#skills">기술</a><a href="../index.html#projects">프로젝트</a></nav>
+<div class="gact"><a class="ghlink" data-cur="ext" href="https://github.com/euna0428" rel="noopener" target="_blank"><img alt="" class="ghi" height="20" src="../vendor/icons/github.svg" width="20"/>GitHub</a></div>
+</div>
+</header>
+<main class="dp">
+<section class="dh"><div class="wrap">
+<a class="back" href="../index.html#can">문제 해결 기록</a>
+<div class="dtitle"><h1>오류 원인 추적과 데이터 정합성</h1><p class="dmeta">2026.05 ~ 2026.06 · 지출메이트 · RoadSafe</p></div>
+<div class="acts"><a class="pill line" href="spendmate.html">지출메이트 프로젝트 보기</a></div>
+</div></section>
+<div class="dtabs"><div class="wrap"><a href="#how">찾는 순서</a><a href="#d1">대시보드 저장</a><a href="#d5">마이페이지</a><a href="#d4">위험구간 0개</a></div></div>
+<div class="wrap skp"><section class="ds" id="how"><h2>찾는 순서</h2>
+<ol class="steps rv">
+<li><b>값의 흐름 따라가기</b><span>문제의 값이 화면에서 서버, DB까지 어떻게 넘어가는지 코드로 따라갑니다.</span></li>
+<li><b>원인 후보 지우기</b><span>후보를 세우고 하나씩 지웁니다. 하나로 좁혀지기 전에는 고치지 않습니다.</span></li>
+<li><b>고칠 범위 정하기</b><span>수정이 어느 계층까지 닿는지 먼저 보고, 고칠 순서를 정합니다.</span></li>
+<li><b>같은 상황 다시 만들기</b><span>처음 오류가 난 계정과 경로로 다시 돌려 사라졌는지 봅니다.</span></li>
+</ol></section><section class="ds" id="d1"><article class="case rv"><h3>두 계정에서만 저장되는 대시보드</h3><p class="when">2026.06.10 · 지출메이트</p><dl class="cdl"><dt>문제</dt><dd><p>지출·저축·목표가 제 계정을 포함한 두 계정에서만 저장되고 차트에도 나왔습니다. 나머지 계정으로 하면 대시보드가 비어 있었습니다.</p></dd><dt>원인</dt><dd><p>원인 후보 다섯 개(화면이 보내는 <code>userId</code>, 샘플 데이터, 고정된 카테고리 번호, 외래키, 컨트롤러 누락)를 하나씩 지운 끝에 <code>dashboard.js</code> 369·642·818줄의 <code>userId: 1</code>이 남았습니다. 저장은 늘 1번 사용자로, 조회는 로그인한 사용자 기준으로 하고 있어서 둘이 어긋났습니다.</p></dd><dt>해결</dt><dd><p>숫자 1을 다른 값으로 바꾸지 않고, 서버가 로그인 세션에서 사용자를 꺼내 저장하도록 <code>ExpenseController</code>와 <code>GoalController</code>를 바꿨습니다.</p></dd><dt>검증 결과</dt><dd><p class="baline"><s>저장되는 계정 2개</s><i>→</i><b>전체 계정</b></p><ul><li>다른 아이디로 로그인해 재현: 지출·저축은 해결, 목표 등록만 실패</li><li>콘솔 오류 <code>userId is not defined</code>로 남은 원인 확인. 요청 본문에 변수 이름만 남아 있어 제거</li><li>세션 기준 저장으로 바꾼 코드를 2026년 6월 11일 팀 코드에 반영</li></ul></dd></dl><div class="cb"><div class="cbh"><b>GoalController.java · 세션 기준 저장</b><span class="ln">L35–57</span><a href="https://github.com/Seven-Eleven-team/seveneleven/blob/main/src/main/java/com/bu/jichulmate/controller/GoalController.java#L35-L57" rel="noopener" target="_blank">GitHub ↗</a></div><pre><code class="language-java">    @PostMapping
+    public ResponseEntity&lt;String&gt; saveGoal(@RequestBody GoalRequest request,
+                                           HttpSession session) {
+        try {
+            Long userId = (Long) session.getAttribute("loginUserId");
+
+            if (userId == null) {
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("로그인이 필요합니다.");
+            }
+
+            User user = userRepository.findById(userId)
+                    .orElseThrow(() -&gt; new RuntimeException("유저를 찾을 수 없습니다."));
+
+            String isFixed = (request.getIsFixed() != null) ? request.getIsFixed() : "N";
+
+            savingGoalService.createGoal(
+                    user,
+                    request.getItemName(),
+                    request.getItemPrice(),
+                    isFixed
+            );
+
+            return ResponseEntity.ok("성공");</code></pre></div></article></section><section class="ds" id="d5"><article class="case rv"><h3>마이페이지 전체 오류 수정</h3><p class="when">2026.06 · 지출메이트</p><dl class="cdl"><dt>문제</dt><dd><p>마이페이지 전체에서 오류가 났습니다. 세부 페이지 일부는 연결되지 않았고, 목표 달성률 게이지는 0%에 멈춰 있었고, AI 멘토 말투는 골라도 바뀌지 않았습니다.</p></dd><dt>원인</dt><dd><ul><li>함수명이 서로 맞지 않던 부분</li><li>마이페이지 세부 페이지 연결 누락</li><li>달성률: 대시보드는 <code>EXPENSES</code> 테이블의 저축 합계, 마이페이지는 기본값 0에서 바뀌지 않는 <code>SAVING_GOALS.savedAmount</code>로 계산</li><li>말투: 화면 선택지는 <code>SPICY</code>, 서버 허용 값은 <code>MILD</code>·<code>MEDIUM</code>·<code>HOT</code>이었고, <code>MyPageService.updateProfile()</code>이 말투 값을 저장하지 않음</li></ul></dd><dt>해결</dt><dd><ul><li>맞지 않던 함수명을 맞추고 세부 페이지를 연결</li><li><code>MyPageService</code>가 <code>ExpenseRepository</code>에서 목표별 저축 합계를 받아 대시보드와 같은 값으로 달성률 계산</li><li>말투 선택지를 서버 기준인 <code>HOT</code>으로 맞추고 저장 코드 추가. 허용하지 않는 값은 <code>MILD</code>로 저장</li><li>수정이 닿는 범위를 먼저 확인하고, 화면 파일 3개를 고친 뒤 서비스 계층을 수정</li></ul></dd><dt>검증 결과</dt><dd><p>말투 저장은 다시 실행해 동작을 확인했고, 달성률 원인과 수정 전후 코드는 트러블슈팅 문서로 남겼습니다.</p></dd></dl></article></section><section class="ds" id="d4"><article class="case rv"><h3>백석대 경로 위험구간 0개</h3><p class="when">2026.05.29 · RoadSafe</p><dl class="cdl"><dt>문제</dt><dd><p>김천역으로 경로를 잡으면 위험구간이 13개 떴는데, 백석대학교로 잡으면 0개였습니다. 학교 주변 상명대 사거리와 단국대 사거리는 사고가 잦은 곳입니다.</p></dd><dt>원인</dt><dd><p>같은 조건에서 목적지만 바꿨는데 결과가 갈려서 데이터부터 봤습니다. 위험구간 12,756개 중 백석대·안서동 이름이 붙은 곳이 0개였습니다. 받아 둔 데이터가 보행노인·자전거·어린이 같은 특정 유형의 사고다발지역뿐이었고, 경로 매칭 거리(300m)도 좁았습니다.</p></dd><dt>해결과 이유</dt><dd><p>전체 사고 데이터를 보는 게 목표여서, 매칭 거리를 넓히는 것과 함께 빠진 데이터를 채웠습니다. 지자체별·법규위반별 사고다발지역 API를 직접 신청해 붙이고, 매칭 거리는 500m로, 목적지 반경 1.5km는 따로 조회하게 했습니다. 새 수집 코드는 제 PC에서 실행해 실제 응답을 확인했고, 인증키는 <code>.env</code>에만 뒀습니다.</p></dd><dt>검증 결과</dt><dd><p class="baline"><s>위험구간 12,756개</s><i>→</i><b>13,935개</b></p><p>기관별 사고 원천 13,959행을 합쳐 위험구간을 다시 만들었습니다.</p></dd></dl></article></section><nav class="pn"><a class="nx" href="s-auth.html"><small>다음</small>인증과 비밀번호 재설정 보안</a></nav></div>
+</main>
+<footer class="gf"><div class="wrap"><b>이은아</b><a href="https://github.com/euna0428" rel="noopener" target="_blank">GitHub</a><span>© 2026</span></div></footer>
+<div aria-label="이미지 크게 보기" aria-modal="true" class="lb" id="lb" role="dialog"><figure><img alt="" id="lb-img"/><figcaption id="lb-cap"></figcaption></figure></div>
+<script src="../vendor/highlight.min.js"></script><script src="../vendor/kotlin.min.js"></script>
+<script src="../js/site4.js"></script>
+<script defer="" src="../js/spy.js"></script><script defer="" src="../js/lines.js"></script></body></html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>RoadSafe · 이은아 포트폴리오</title>
+<meta content="이은아 · 신입 백엔드 개발자 포트폴리오. 노트북 추천, 지출메이트, RoadSafe 세 프로젝트에서 직접 만든 서버 기능과 코드를 정리했습니다." name="description"/>
+<meta content="RoadSafe · 이은아" property="og:title"/>
+<meta content="이은아 · 신입 백엔드 개발자 포트폴리오. 노트북 추천, 지출메이트, RoadSafe 세 프로젝트에서 직접 만든 서버 기능과 코드를 정리했습니다." property="og:description"/>
+<meta content="../images/og.jpg" property="og:image"/>
+<meta content="website" property="og:type"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="../images/favicon.png" rel="icon"/>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
+<link href="../css/site4.css" rel="stylesheet"/>
+<link href="../vendor/atom-one-dark.min.css" rel="stylesheet"/>
+</head>
+<body class="detail">
+<header class="gtop" id="gtop">
+<div class="gh-in">
+<a class="brand" href="../index.html">이은아</a>
+<nav aria-label="섹션 이동" class="gnav"><a href="../index.html#profile">소개</a><a href="../index.html#can">문제 해결</a><a href="../index.html#skills">기술</a><a href="../index.html#projects">프로젝트</a></nav>
+<div class="gact"><a class="ghlink" data-cur="ext" href="https://github.com/euna0428" rel="noopener" target="_blank"><img alt="" class="ghi" height="20" src="../vendor/icons/github.svg" width="20"/>GitHub</a></div>
+</div>
+</header>
+<main class="dp">
+<section class="dh"><div class="wrap">
+<a class="back" href="../index.html#projects">프로젝트 목록</a>
+<div class="dtitle"><h1>RoadSafe · 교통사고 위험구간 경로 경고 웹서비스</h1><p class="dmeta">교내 빅데이터 경진대회 · 4인 팀<span>2026.03 ~ 2026.06</span></p></div>
+<p class="atag"><span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"></path><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 20h8"></path></svg>#교내 빅데이터 경진대회 우수상 (2026.06)</span></p>
+<p class="htag"><span style="--c:#3776ab"><img alt="" height="16" src="../vendor/icons/python.svg" width="16"/>#Python</span><span style="--c:#4b3ca8"><img alt="" height="16" src="../vendor/icons/pandas.svg" width="16"/>#pandas</span><span style="--c:#a68a00"><img alt="" height="16" src="../vendor/icons/javascript.svg" width="16"/>#JavaScript</span><span style="--c:#6b6b6b">#ThreadingHTTPServer</span><span style="--c:#3c1e1e"><img alt="" height="16" src="../vendor/icons/kakao.svg" width="16"/>#Kakao Mobility</span></p>
+<div class="acts"><a class="pill line" href="https://github.com/euna0428/RoadSafe-BigData" rel="noopener" target="_blank">GitHub 저장소</a></div>
+</div></section>
+<div class="dtabs"><div class="wrap"><a href="#ov">개요</a><a href="#role">내가 한 일</a><a href="#demo">시연 화면</a><a href="#bg">배경과 문제</a><a href="#dec">기술적 의사결정</a><a href="#ai">AI에 건 조건</a><a href="#code">핵심 코드</a><a href="#res">성과와 배운 점</a></div></div>
+<div class="wrap">
+<section class="ds" id="ov"><h2>개요</h2><ul class="sum big rv"><li>사고 이력·날씨·돌발상황 데이터로 위험구간을 산정하고, 검색한 경로 위의 위험구간을 다가갈 때와 들어설 때 음성으로 경고하는 웹서비스입니다.</li></ul>
+<dl class="meta rv"><div><dt>기간</dt><dd>2026.03 ~ 2026.06</dd></div><div><dt>구분</dt><dd>교내 빅데이터 경진대회</dd></div><div><dt>인원</dt><dd>4인 팀</dd></div><div><dt>역할</dt><dd>팀장 겸 백엔드·데이터 담당</dd></div></dl></section>
+<section class="ds" id="role"><h2>내가 한 일</h2><div class="rv"><div class="mo solo"><div><h4>한 일</h4><ul><li>사고 원천 13,959행 통합, 위험구간 13,935개 구성</li><li>공공데이터 API 3종 수집 (타임아웃·재요청·대체값 처리)</li><li>ThreadingHTTPServer로 경로 위험구간 API(<code>/api/route</code>) 구현</li><li>접근·진입 2단계 음성 경고, 160m 이탈 시 재탐색</li></ul></div></div></div></section>
+<section class="ds" id="demo"><h2>시연 화면</h2><div class="demo rv">
+<div class="dv"><video controls="" data-auto="" muted="" playsinline="" poster="../images/poster_rs.jpg" preload="metadata" src="../media/rs_demo.mp4"></video><button class="snd" data-snd="" type="button">소리 켜기</button></div>
+<aside class="chap"><ol><li><button data-t="0" type="button"><span>전국 위험구간 지도</span><em>0:00</em></button></li><li><button data-t="8" type="button"><span>내 위치 주변 위험</span><em>0:08</em></button></li><li><button data-t="40" type="button"><span>지역 선택</span><em>0:40</em></button></li><li><button data-t="48" type="button"><span>위험구간 상세</span><em>0:48</em></button></li><li><button data-t="64" type="button"><span>목적지 검색 · 경로 분석</span><em>1:04</em></button></li><li><button data-t="88" type="button"><span>시연 주행</span><em>1:28</em></button></li><li><button data-t="134" type="button"><span>진입 음성 경고</span><em>2:14</em></button></li><li><button data-t="159" type="button"><span>다음 구간 음성 경고</span><em>2:39</em></button></li></ol></aside>
+</div><div class="fulls"><figure class="full rv"><div class="scrollshot"><img alt="경로 분석" data-zoom="" loading="lazy" src="../images/rs_live_route.jpg"/></div><figcaption>경로 분석</figcaption></figure><figure class="full rv"><div class="scrollshot"><img alt="휴대폰 주행 화면" data-zoom="" loading="lazy" src="../images/rs_live_drive.jpg"/></div><figcaption>휴대폰 주행 화면</figcaption></figure></div><div class="shots two"><figure class="shot rv"><img alt="전국 위험구간 13,935개" data-zoom="" loading="lazy" src="../images/rs_map.jpg"/><figcaption>전국 위험구간 13,935개</figcaption></figure><figure class="shot rv"><img alt="위험점수 상위 10개 지역" data-zoom="" loading="lazy" src="../images/rs_top10_accident_risk.jpg"/><figcaption>위험점수 상위 10개 지역</figcaption></figure><figure class="shot rv"><img alt="기상상태별 위험점수 비율" data-zoom="" loading="lazy" src="../images/rs_weather_risk_ratio.jpg"/><figcaption>기상상태별 위험점수 비율</figcaption></figure><figure class="shot rv"><img alt="시간대별 위험점수 비율" data-zoom="" loading="lazy" src="../images/rs_time_risk_ratio.jpg"/><figcaption>시간대별 위험점수 비율</figcaption></figure></div></section>
+<section class="ds" id="bg"><h2>배경과 문제</h2><div class="prose rv"><p>사고 다발 지역 안내는 내비게이션에도 있습니다. 여기에 날씨와 돌발상황을 반영한 위험도를 더하고, 검색한 경로 위의 위험구간만 골라 알려 주도록 범위를 정했습니다.</p><p>그래서 위험구간을 제때 알려 주는 것과, 경로 주변 사고 데이터가 빠짐없이 들어 있는 것이 먼저 풀어야 할 문제였습니다.</p></div></section>
+<section class="ds" id="dec"><h2>기술적 의사결정</h2><article class="case rv"><h3>접근·진입 2단계 경고</h3><p class="when">2026.05.29</p>
+<dl class="cdl"><dt>상황</dt><dd><p>발표 자료를 만들기 전에, 위험구간에 다가갈 때 한 번, 들어설 때 한 번 경고하는 구조가 실제 코드에 있는지 확인이 필요했습니다.</p></dd><dt>정한 기준</dt><dd><ul><li>지금 발급받은 API로 가능한 기능만 만들고, 아니면 만들지 않는다</li></ul></dd><dt>확인한 문제</dt><dd><p>지금 코드는 반경 안에 들어올 때 한 번만 경고하는 구조라서, 그대로 "2단계 경고"라고 발표하면 과장이었습니다.</p></dd><dt>결정</dt><dd><p>추가 API 없이 접근(1차)·진입(2차) 경고를 나누고, 멀어지면 그 구간의 경고 상태를 지우고, 경로에서 벗어나면 현재 위치에서 경로를 다시 분석하도록 <code>risk_map.js</code>와 <code>navigation_server.py</code>를 고쳤습니다.</p></dd><dt>확인</dt><dd><ul><li>직접 실행해 경고 문구와 음성이 단계별로 다르게 나오는지 확인</li><li>재탐색 조건(경로 160m 이탈, 출발점 220m 이동, 45초 간격)을 코드에서 확인</li></ul></dd><dt>결과</dt><dd><p><code>risk_map.js</code>에 접근·진입 2단계 경고(<code>showRouteAlert</code>)와 자동 재탐색(<code>shouldAutoReroute</code>)이 들어갔습니다.</p></dd></dl></article>
+<article class="case rv"><h3>백석대 경로 위험구간 0개</h3><p class="when">2026.05.29</p>
+<dl class="cdl"><dt>상황</dt><dd><p>김천역으로 경로를 잡으면 위험구간 13개가 뜨는데, 백석대학교로 잡으면 0개였습니다. 학교 주변 사거리는 사고가 잦은 곳이라 이상했습니다.</p></dd><dt>정한 기준</dt><dd><p>전체 데이터를 기준으로 본다. 기능 오류인지 데이터 문제인지 먼저 가리고 고친다.</p></dd><dt>결정</dt><dd><ul><li>데이터 범위와 경로 매칭 기준의 문제로 판단</li><li>경로 매칭을 300m에서 500m로 넓히고 목적지 반경 1.5km를 따로 조회</li><li>일반 사고를 보려고 지자체별·법규위반별 사고다발지역 API를 공공데이터포털에서 직접 활용 신청</li></ul></dd><dt>결과</dt><dd><p>사고 원천 13,959행을 합쳐 위험구간이 13,935개로 늘었습니다.</p></dd></dl><p class="more"><a href="s-debug.html#d4">전체 과정 보기</a></p></article></section><section class="ds" id="ai"><h2>AI에 건 조건</h2><div class="aprompt rv"><ul><li><span class="ak">발표 내용과 코드 대조</span><span class="aq">발표 자료의 '접근 1회·진입 1회, 2단계 경고'가 현재 코드에 실제로 구현돼 있는지 확인해 줘.</span><span class="ar">한 번만 경고하던 구조를 발표 전에 발견하고 2단계로 고침</span></li><li><span class="ak">구현 범위 제한</span><span class="aq">지금 발급받은 API로 구현할 수 있는 기능만 만들고, 불가능한 기능은 만들지 않는다.</span><span class="ar">추가 API 없이 2단계 경고와 경로 이탈 시 재탐색(160m)만 구현</span></li><li><span class="ak">전체 데이터 재집계</span><span class="aq">전체 사고 데이터 기준으로 다시 집계해 줘. 빠진 사고 유형이 있는지도 확인해 줘.</span><span class="ar">특정 유형만 받은 것을 확인하고 사고 API 2종 추가</span></li></ul></div></section>
+<section class="ds" id="code"><h2>핵심 코드</h2><article class="feat rv" id="f-collect"><header><h3>날씨 수집 (타임아웃 · 재요청 · 대체값)</h3><span class="fc">파일 1개 · 514줄</span></header><p>기상청 초단기 예보 API를 시군구마다 호출합니다. 20초 안에 응답이 없으면 끊고 최대 3번까지 요청하며, 그래도 받지 못하면 직전 정상값이나 가장 가까운 지역의 값으로 채웁니다.</p><div class="cb"><div class="cbh"><b>fetch_forecast.py · 재요청</b><span class="ln">L125–157</span><a href="https://github.com/euna0428/RoadSafe-BigData/blob/main/src/fetch_forecast.py#L125-L157" rel="noopener" target="_blank">GitHub ↗</a></div><pre><code class="language-python">def request_items(url: str, params: Dict[str, str], timeout: int = 20, max_retries: int = REQUEST_RETRY_COUNT) -&gt; List[dict]:
+    last_error: Exception | None = None
+
+    for attempt in range(max_retries):
+        try:
+            response = requests.get(url, params=params, timeout=timeout)
+            response.raise_for_status()
+            data = response.json()
+
+            header = data.get("response", {}).get("header", {})
+            result_code = header.get("resultCode")
+            result_msg = header.get("resultMsg")
+            if result_code != "00":
+                raise RuntimeError(f"API 오류: {result_code} / {result_msg}")
+
+            items = (
+                data.get("response", {})
+                .get("body", {})
+                .get("items", {})
+                .get("item", [])
+            )
+            return items
+        except Exception as exc:
+            last_error = exc
+            if attempt &gt;= max_retries - 1:
+                break
+            error_status = normalize_api_error(exc)
+            if error_status in {"LIMITED_429", "TIMEOUT", "ERROR"}:
+                time.sleep(RETRY_BASE_DELAY_SECONDS * (attempt + 1))
+                continue
+            break
+
+    raise last_error or RuntimeError("API 요청 실패")</code></pre></div><div class="files"><details class="file" data-lang="python" data-src="../code/roadsafe/src/fetch_forecast.py.txt"><summary><span class="fn">fetch_forecast.py</span><span class="fp">src</span><span class="fl">514줄</span><a class="gh" href="https://github.com/euna0428/RoadSafe-BigData/blob/main/src/fetch_forecast.py" rel="noopener" target="_blank">GitHub ↗</a></summary><div class="fbody"><div class="loading">코드를 불러오는 중…</div></div></details></div></article></section>
+<section class="ds" id="res"><h2>성과와 배운 점</h2><ul class="nums rv"><li><b><span class="cnt" data-to="13935">13,935</span></b><span>위험구간</span></li><li><b><span class="cnt" data-to="160">160</span>m</b><span>경로 이탈 시 재탐색</span></li><li><b><span class="cnt" data-to="2">2</span>단계</b><span>접근·진입 음성 경고</span></li></ul><div class="prose rv"><p>경로 두 개를 같은 조건으로 비교해 데이터 범위 문제라는 걸 확인했고, 빠진 사고 데이터는 API를 직접 신청해 채웠습니다.</p></div>
+<nav class="pn"><a href="spendmate.html"><small>이전</small>지출메이트</a></nav></section>
+</div>
+</main>
+<footer class="gf"><div class="wrap"><b>이은아</b><a href="https://github.com/euna0428" rel="noopener" target="_blank">GitHub</a><span>© 2026</span></div></footer>
+<div aria-label="이미지 크게 보기" aria-modal="true" class="lb" id="lb" role="dialog"><figure><img alt="" id="lb-img"/><figcaption id="lb-cap"></figcaption></figure></div>
+<script src="../vendor/highlight.min.js"></script><script src="../vendor/kotlin.min.js"></script>
+<script src="../js/site4.js"></script>
+<script defer="" src="../js/spy.js"></script><script defer="" src="../js/lines.js"></script></body></html>

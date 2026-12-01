@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>외부 API 장애 대응 · 이은아 포트폴리오</title>
+<meta content="이은아 · 신입 백엔드 개발자 포트폴리오. 노트북 추천, 지출메이트, RoadSafe 세 프로젝트에서 직접 만든 서버 기능과 코드를 정리했습니다." name="description"/>
+<meta content="외부 API 장애 대응 · 이은아" property="og:title"/>
+<meta content="이은아 · 신입 백엔드 개발자 포트폴리오. 노트북 추천, 지출메이트, RoadSafe 세 프로젝트에서 직접 만든 서버 기능과 코드를 정리했습니다." property="og:description"/>
+<meta content="../images/og.jpg" property="og:image"/>
+<meta content="website" property="og:type"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="../images/favicon.png" rel="icon"/>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
+<link href="../css/site4.css" rel="stylesheet"/>
+<link href="../vendor/atom-one-dark.min.css" rel="stylesheet"/>
+</head>
+<body class="detail">
+<header class="gtop" id="gtop">
+<div class="gh-in">
+<a class="brand" href="../index.html">이은아</a>
+<nav aria-label="섹션 이동" class="gnav"><a href="../index.html#profile">소개</a><a href="../index.html#can">문제 해결</a><a href="../index.html#skills">기술</a><a href="../index.html#projects">프로젝트</a></nav>
+<div class="gact"><a class="ghlink" data-cur="ext" href="https://github.com/euna0428" rel="noopener" target="_blank"><img alt="" class="ghi" height="20" src="../vendor/icons/github.svg" width="20"/>GitHub</a></div>
+</div>
+</header>
+<main class="dp">
+<section class="dh"><div class="wrap">
+<a class="back" href="../index.html#can">문제 해결 기록</a>
+<div class="dtitle"><h1>외부 API 장애 대응</h1><p class="dmeta">2026.03 ~ 2026.06 · RoadSafe</p></div>
+<p class="htag"><span style="--c:#3776ab"><img alt="" height="16" src="../vendor/icons/python.svg" width="16"/>#Python</span><span style="--c:#4b3ca8"><img alt="" height="16" src="../vendor/icons/pandas.svg" width="16"/>#pandas</span><span style="--c:#6b6b6b">#공공데이터 API</span></p>
+<div class="acts"><a class="pill line" href="roadsafe.html">RoadSafe 프로젝트 보기</a></div>
+</div></section>
+<div class="dtabs"><div class="wrap"><a href="#why">문제</a><a href="#f1">재요청·대체값</a><a href="#f2">실제 호출 검증</a></div></div>
+<div class="wrap skp"><section class="ds" id="why"><h2>문제</h2><div class="prose rv">
+<p>RoadSafe는 위험구간이 있는 시군구마다 기상청 초단기 예보 API를 한 번씩 불러 현재 날씨를 받고, 그 값으로 위험도를 다시 계산합니다. 한 지역에서 호출 제한(429)이나 시간 초과가 나면 그 지역 날씨가 비고, 위험도 계산에도 빈칸이 생깁니다.</p></div></section><section class="ds" id="f1"><article class="case rv"><h3>재요청·대체값 3단계 처리</h3><p class="when">2026.03 ~ 2026.06 · RoadSafe</p><dl class="cdl"><dt>해결</dt><dd><p>실패한 지역을 빈칸으로 두지 않도록 세 단계로 처리합니다.</p><ol class="seq"><li>20초 안에 응답이 없으면 끊고 최대 3번 요청합니다. 간격은 1.5초, 3초로 늘립니다.</li><li>그래도 못 받으면 직전 수집에서 받은 그 지역의 정상값을 씁니다.</li><li>직전 값도 없으면 가장 가까운 지역의 값을 가져옵니다.</li></ol></dd><dt>대체값 표시</dt><dd><p>대체한 값에는 어떤 오류 때문에 무엇으로 채웠는지(<code>api_status</code>, <code>fallback_note</code>)를 같이 저장해, 실제로 받은 날씨와 구분합니다.</p></dd><dt>호출 간격</dt><dd><p>지역 사이에는 2초씩 쉬고 호출합니다.</p></dd></dl><div class="cb"><div class="cbh"><b>fetch_forecast.py · 최대 3번 요청</b><span class="ln">L125–157</span><a href="https://github.com/euna0428/RoadSafe-BigData/blob/main/src/fetch_forecast.py#L125-L157" rel="noopener" target="_blank">GitHub ↗</a></div><pre><code class="language-python">def request_items(url: str, params: Dict[str, str], timeout: int = 20, max_retries: int = REQUEST_RETRY_COUNT) -&gt; List[dict]:
+    last_error: Exception | None = None
+
+    for attempt in range(max_retries):
+        try:
+            response = requests.get(url, params=params, timeout=timeout)
+            response.raise_for_status()
+            data = response.json()
+
+            header = data.get("response", {}).get("header", {})
+            result_code = header.get("resultCode")
+            result_msg = header.get("resultMsg")
+            if result_code != "00":
+                raise RuntimeError(f"API 오류: {result_code} / {result_msg}")
+
+            items = (
+                data.get("response", {})
+                .get("body", {})
+                .get("items", {})
+                .get("item", [])
+            )
+            return items
+        except Exception as exc:
+            last_error = exc
+            if attempt &gt;= max_retries - 1:
+                break
+            error_status = normalize_api_error(exc)
+            if error_status in {"LIMITED_429", "TIMEOUT", "ERROR"}:
+                time.sleep(RETRY_BASE_DELAY_SECONDS * (attempt + 1))
+                continue
+            break
+
+    raise last_error or RuntimeError("API 요청 실패")</code></pre></div></article></section><section class="ds" id="f2"><article class="case rv"><h3>수집 코드 실제 호출 검증</h3><p class="when">2026.05 · RoadSafe 사고 데이터 API 추가</p><dl class="cdl"><dt>문제</dt><dd><p>사고 데이터 API 두 개를 새로 붙일 때, AI가 만든 수집 코드는 AI 쪽 환경에서 실제 호출까지 확인하지 못한 상태였습니다.</p></dd><dt>해결</dt><dd><ul><li>공공데이터포털에서 두 API를 직접 활용 신청하고 인증키 발급</li><li>제 PC에서 수집 코드를 실행해 실제로 데이터가 들어오는지 확인</li><li>인증키는 <code>.env</code>에만 두고 저장소에는 올리지 않음</li></ul></dd><dt>검증 결과</dt><dd><p>실제 응답으로 받은 사고 데이터로 위험구간을 다시 만들었습니다.</p></dd></dl></article></section><nav class="pn"><a href="s-api.html"><small>이전</small>REST API 입력 검증과 예외 응답</a><a class="nx" href="s-linux.html"><small>다음</small>Docker·nginx 배포</a></nav></div>
+</main>
+<footer class="gf"><div class="wrap"><b>이은아</b><a href="https://github.com/euna0428" rel="noopener" target="_blank">GitHub</a><span>© 2026</span></div></footer>
+<div aria-label="이미지 크게 보기" aria-modal="true" class="lb" id="lb" role="dialog"><figure><img alt="" id="lb-img"/><figcaption id="lb-cap"></figcaption></figure></div>
+<script src="../vendor/highlight.min.js"></script><script src="../vendor/kotlin.min.js"></script>
+<script src="../js/site4.js"></script>
+<script defer="" src="../js/spy.js"></script><script defer="" src="../js/lines.js"></script></body></html>
