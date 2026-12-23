@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>추천 편중·공용 DB 속도·배포 연결 · 이은아 포트폴리오</title>
+<meta content="이은아 · 신입 개발자 포트폴리오. 저격증, 노트북 추천, 지출메이트, RoadSafe 네 프로젝트에서 직접 만든 서버 기능과 코드를 정리했습니다." name="description"/>
+<meta content="추천 편중·공용 DB 속도·배포 연결 · 이은아" property="og:title"/>
+<meta content="이은아 · 신입 개발자 포트폴리오. 저격증, 노트북 추천, 지출메이트, RoadSafe 네 프로젝트에서 직접 만든 서버 기능과 코드를 정리했습니다." property="og:description"/>
+<meta content="../images/og.jpg" property="og:image"/>
+<meta content="website" property="og:type"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="../images/favicon.png" rel="icon"/>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
+<link href="../css/site4.css" rel="stylesheet"/>
+<link href="../vendor/atom-one-dark.min.css" rel="stylesheet"/>
+</head>
+<body class="detail">
+<header class="gtop" id="gtop">
+<div class="gh-in">
+<a class="brand" href="../index.html">이은아</a>
+<nav aria-label="섹션 이동" class="gnav"><a href="../index.html#profile">소개</a><a href="../index.html#can">문제 해결</a><a href="../index.html#skills">기술</a><a href="../index.html#projects">프로젝트</a></nav>
+<div class="gact"><a class="ghlink" data-cur="ext" href="https://github.com/euna0428" rel="noopener" target="_blank"><img alt="" class="ghi" height="20" src="../vendor/icons/github.svg" width="20"/>GitHub</a></div>
+</div>
+</header>
+<main class="dp">
+<section class="dh"><div class="wrap">
+<a class="back" href="../index.html#can">문제 해결 기록</a>
+<div class="dtitle"><h1>추천 편중·공용 DB 속도·배포 연결</h1><p class="dmeta">2026.12 · 저격증</p></div>
+<p class="htag"><span style="--c:#d9650b"><img alt="" height="16" src="../vendor/icons/java.svg" width="16"/>#Java</span><span style="--c:#3f8a2a"><img alt="" height="16" src="../vendor/icons/springboot.svg" width="16"/>#Spring Boot</span><span style="--c:#00758f"><img alt="" height="16" src="../vendor/icons/mysql.svg" width="16"/>#MySQL</span><span style="--c:#3776ab"><img alt="" height="16" src="../vendor/icons/python.svg" width="16"/>#Python</span><span style="--c:#e8730c"><img alt="" height="16" src="../vendor/icons/cloudflarepages.svg" width="16"/>#Cloudflare Pages</span></p>
+<div class="acts"><a class="pill line" href="certsniper.html">저격증 프로젝트 보기</a></div>
+</div></section>
+<div class="dtabs"><div class="wrap"><a href="#r1">추천 편중</a><a href="#r2">공용 DB 속도</a><a href="#r3">배포 연결</a></div></div>
+<div class="wrap skp"><section class="ds" id="r1"><article class="case rv"><h3>추천 5개가 한 분야로 쏠린 문제</h3><p class="when">2026.12 · 저격증</p><dl class="cdl"><dt>문제</dt><dd><p>식품영양학전공에 추천된 자격증 5개 중 4개가 조리산업기사였습니다. 같은 직무 분류 자격을 모두 후보로 넣어서, 학과와 상관없는 자격증도 섞였습니다.</p></dd><dt>원인</dt><dd><ul><li>점수만 보고 5개를 골라, 같은 직무 분류가 몇 개든 들어갔습니다.</li><li>학부나 계열에서 일부 학과만 가진 자격도 후보에 들어왔습니다.</li></ul></dd><dt>해결</dt><dd><ul><li>전공과 다른 직무 분류는 한 분류에 2개까지만 넣게 했습니다.</li><li>학부 공통 자격은 학부 학과의 절반 이상이 가진 것만 넣었습니다.</li><li>계열 자격은 같은 계열 학과의 40% 이상이 가진 것만 넣었습니다.</li><li>Python에서 먼저 고치고 정답 결과를 다시 만든 뒤, Java에 같은 규칙을 옮겼습니다.</li></ul></dd><dt>검증 결과</dt><dd><p class="baline"><s>전공과 다른 자격 13.5%</s><i>→</i><b>3.7%</b></p><ul><li>전체 174,032건 기준으로 측정</li><li>식품영양학전공은 조리산업기사가 4개에서 2개로 줄고, 식품 자격증이 같이 나옴</li><li>Java와 Python 결과 174,032건을 비교해 차이 0건</li></ul></dd></dl><div class="cb"><div class="cbh"><b>RecommendationServiceTest.java · Python 정답 결과와 비교</b><span class="ln">L67–92</span><a href="https://github.com/team-ap-cert-sniper/cert-sniper/blob/develop/backend/src/test/java/com/certsniper/recommendation/service/RecommendationServiceTest.java#L67-L92" rel="noopener" target="_blank">GitHub ↗</a></div><pre><code class="language-java">    static Stream&lt;Arguments&gt; goldenCases() {
+        return StreamSupport.stream(GOLDEN.get("cases").spliterator(), false).map(c -&gt; {
+            JsonNode profile = c.get("profile");
+            List&lt;List&lt;Object&gt;&gt; expected = new ArrayList&lt;&gt;();
+            c.get("items").forEach(r -&gt; expected.add(
+                    List.of(r.get(0).asText(), r.get(1).asText(), r.get(2).asText(), r.get(3).asInt())));
+            return Arguments.of(profile.get("university_id").asText(), profile.get("major_id").asText(),
+                    profile.get("grade").asText(), expected);
+        });
+    }
+
+    @Test
+    void 기준_사례는_30개() {
+        assertThat(goldenCases()).hasSize(30);
+    }
+
+    @ParameterizedTest(name = "{1} {2}")
+    @MethodSource("goldenCases")
+    void 기준_사례와_종목_근거_응시시점_점수_순서가_같다(String university, String major, String grade,
+            List&lt;List&lt;Object&gt;&gt; expected) {
+        RecommendationResponse response = recommend(new RecommendationRequest(
+                DATA.universityIds.get(university), DATA.majorIds.get(major), grade, List.of()));
+
+        assertThat(response.recommendationScope()).isEqualTo("MAJOR");
+        assertThat(rows(response)).isEqualTo(expected);
+    }</code></pre></div></article></section>
+<section class="ds" id="r2"><article class="case rv"><h3>공용 DB로 옮긴 뒤 느려진 추천 화면</h3><p class="when">2026.12.04 · 저격증</p><dl class="cdl"><dt>문제</dt><dd><p>공용 MySQL 서버로 옮긴 뒤 추천·상세·찜·플래너 화면이 느려졌습니다.</p></dd><dt>원인</dt><dd><ul><li>DB를 한 번 다녀오는 데 30~60ms가 걸렸고, 연결 옵션을 바꿔도 같았습니다.</li><li>추천 한 번에 기준 데이터를 여러 번 읽었습니다.</li><li>요청마다 회원 정보도 DB에서 다시 읽었습니다.</li></ul></dd><dt>해결</dt><dd><ul><li>자격증·학과·시험일정 목록은 서버가 처음 한 번만 읽게 했습니다.</li><li>로그인 회원 상태는 <code>LoginUserCache</code>에 1분 동안 보관했습니다.</li><li>회원 정보가 바뀌면 보관한 값을 바로 지우게 했습니다.</li></ul></dd><dt>검증 결과</dt><dd><p class="baline"><s>대학교 목록 110~200ms</s><i>→</i><b>6ms</b></p><ul><li>같은 토큰의 로그인 확인은 첫 요청 210ms에서 다음 요청 5ms로 줄었습니다.</li><li><code>LoginUserCacheTest</code>로 한 번만 읽고, 정보가 바뀌면 다시 읽는 것을 확인했습니다.</li></ul></dd><dt>PL 업무 · 팀 API 속도 점검</dt><dd><ul><li>팀 API 응답 시간을 재서 느린 API를 찾고, 고칠 방법을 정해 담당자에게 수정을 요청했습니다.</li><li>오늘의 사자성어 API 241ms에서 7ms, 목표 자격증 추가 API 442ms에서 355ms로 줄었습니다.</li></ul></dd></dl><div class="cb"><div class="cbh"><b>LoginUserCache.java</b><span class="ln">L43–62</span><a href="https://github.com/team-ap-cert-sniper/cert-sniper/blob/develop/backend/src/main/java/com/certsniper/global/security/LoginUserCache.java#L43-L62" rel="noopener" target="_blank">GitHub ↗</a></div><pre><code class="language-java">    public Account get(Long userId) {
+        Instant now = Instant.now();
+        Entry entry = entries.get(userId);
+        if (entry != null &amp;&amp; entry.loadedAt().plus(TTL).isAfter(now)) {
+            return entry.account();
+        }
+        User user = userRepository.findById(userId).orElse(null);
+        if (user == null) {
+            entries.remove(userId);
+            return null;
+        }
+        Account account = new Account(user.getRole(), user.getStatus(), user.getSuspendedUntil());
+        entries.put(userId, new Entry(account, now));
+        return account;
+    }
+
+    /** 회원 정보가 바뀌었을 때 */
+    public void evict(Long userId) {
+        entries.remove(userId);
+    }</code></pre></div></article></section>
+<section class="ds" id="r3"><article class="case rv"><h3>배포한 화면에서 API를 못 부르던 문제</h3><p class="when">2026.12.06 · 저격증</p><dl class="cdl"><dt>문제</dt><dd><ul><li>프론트는 Cloudflare Pages, 백엔드는 제 PC에서 ngrok으로 열어 주소가 서로 달랐습니다.</li><li>API 주소와 CORS 설정을 코드에 따로 적어야 했습니다.</li><li>ngrok은 첫 요청에 경고 화면을 띄웠습니다.</li></ul></dd><dt>원인</dt><dd><p>브라우저가 프론트 주소에서 다른 주소의 백엔드를 직접 부르는 구조였습니다.</p></dd><dt>해결</dt><dd><ul><li><code>functions/api/[[path]].js</code>가 <code>/api</code> 요청을 받아 백엔드로 넘기게 했습니다.</li><li>코드에 적던 백엔드 주소는 환경 변수 <code>BACKEND_URL</code>로 옮겼습니다.</li><li>ngrok 경고 화면은 요청에 <code>ngrok-skip-browser-warning</code> 헤더를 추가해 넘겼습니다.</li></ul></dd><dt>검증 결과</dt><dd><p class="baline"><s>CORS 설정 필요</s><i>→</i><b>같은 주소로 동작</b></p><ul><li>화면과 같은 주소로 요청해서 CORS 설정 없이 동작했습니다.</li><li>백엔드 주소는 코드를 고치지 않고 <code>BACKEND_URL</code> 값으로 바꿀 수 있게 됐습니다.</li></ul></dd></dl><div class="cb"><div class="cbh"><b>[[path]].js · /api 요청 전달</b><span class="ln">L4–10</span><a href="https://github.com/euna0428/cert-sniper/blob/main/frontend/functions/api/%5B%5Bpath%5D%5D.js#L4-L10" rel="noopener" target="_blank">GitHub ↗</a></div><pre><code class="language-javascript">export async function onRequest({ request, env }) {
+  const url = new URL(request.url);
+  const proxied = new Request(new URL(url.pathname + url.search, env.BACKEND_URL), request);
+  proxied.headers.delete('origin');
+  proxied.headers.set('ngrok-skip-browser-warning', 'true');
+  return fetch(proxied);
+}</code></pre></div></article></section><nav class="pn"><a class="nx" href="s-debug.html"><small>다음</small>오류 원인 추적과 데이터 정합성</a></nav></div>
+</main>
+<footer class="gf"><div class="wrap"><b>이은아</b><a href="https://github.com/euna0428" rel="noopener" target="_blank">GitHub</a><span>© 2026</span></div></footer>
+<div aria-label="이미지 크게 보기" aria-modal="true" class="lb" id="lb" role="dialog"><figure><img alt="" id="lb-img"/><figcaption id="lb-cap"></figcaption></figure></div>
+<script src="../vendor/highlight.min.js"></script><script src="../vendor/kotlin.min.js"></script>
+<script src="../js/site4.js"></script>
+<script defer="" src="../js/spy.js"></script><script defer="" src="../js/lines.js"></script></body></html>

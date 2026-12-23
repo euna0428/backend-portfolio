@@ -1012,3 +1012,11 @@ html{scroll-padding-top:var(--spy-off,76px)}
 .fone{text-wrap:pretty}
 .chap ol{position:static;overflow:visible}
 @media (max-width:760px){.chap{height:auto}}
+
+/* 기술 스택: 설명 없이 아이콘과 이름만 (PPT와 같은 구성) */
+#skills .srow.nar{grid-template-columns:160px minmax(0,1fr);align-items:center}
+#skills .srow ul{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 12px}
+@media (max-width:1100px){#skills .srow ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#skills .srow li{flex-direction:column;justify-content:flex-start;gap:8px;text-align:center}
+#skills .srow li b{font-size:13.5px;white-space:nowrap}
+@media (max-width:760px){#skills .srow ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
