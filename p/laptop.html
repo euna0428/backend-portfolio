@@ -4,9 +4,9 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>노트북 추천 · 이은아 포트폴리오</title>
-<meta content="이은아 · 신입 백엔드 개발자 포트폴리오. 노트북 추천, 지출메이트, RoadSafe 세 프로젝트에서 직접 만든 서버 기능과 코드를 정리했습니다." name="description"/>
+<meta content="이은아 · 신입 백엔드 개발자 포트폴리오. 저격증, 노트북 추천, 지출메이트, RoadSafe 네 프로젝트에서 직접 만든 서버 기능과 코드를 정리했습니다." name="description"/>
 <meta content="노트북 추천 · 이은아" property="og:title"/>
-<meta content="이은아 · 신입 백엔드 개발자 포트폴리오. 노트북 추천, 지출메이트, RoadSafe 세 프로젝트에서 직접 만든 서버 기능과 코드를 정리했습니다." property="og:description"/>
+<meta content="이은아 · 신입 백엔드 개발자 포트폴리오. 저격증, 노트북 추천, 지출메이트, RoadSafe 네 프로젝트에서 직접 만든 서버 기능과 코드를 정리했습니다." property="og:description"/>
 <meta content="../images/og.jpg" property="og:image"/>
 <meta content="website" property="og:type"/>
 <meta content="#ffffff" name="theme-color"/>
@@ -46,7 +46,7 @@
 <dl class="cdl"><dt>결정</dt><dd><ul><li>API 서버(FastAPI)와 화면(React 빌드 결과를 nginx가 제공)을 컨테이너 2개로 나눠 <code>docker compose up</code> 한 번으로 실행</li><li>nginx가 <code>/api</code> 요청은 API 서버로 넘기고, 그 밖의 주소는 <code>index.html</code>로 돌려 새로고침해도 화면이 열리게 설정</li><li>API 서버는 30초마다 <code>/api/health</code>로 상태를 점검하고, 컨테이너가 꺼지면 다시 켜지도록 <code>restart: unless-stopped</code> 설정</li></ul></dd><dt>결과</dt><dd><p>Vercel 배포본과 같은 화면과 추천 결과가 Ubuntu(WSL2)의 nginx·Docker 구성에서도 그대로 동작했습니다.</p></dd></dl><p class="more"><a href="s-linux.html">전체 과정 보기</a></p></article></section><section class="ds" id="ai"><h2>AI에 건 조건</h2><div class="aprompt rv"><ul><li><span class="ak">변경 금지 범위 지정</span><span class="aq">기존 점수 계산 로직은 변경하지 않는다. 요청 검사와 응답 계층만 새로 작성한다.</span><span class="ar">웹 전환 뒤 점수 변화 없음</span></li></ul></div></section>
 <section class="ds" id="code"><h2>핵심 코드</h2><article class="feat rv" id="f-api"><header><h3>추천 API (FastAPI)</h3><span class="fc">파일 1개 · 65줄</span></header><p>학과 목록·노트북 목록·추천 결과를 주는 API 4개입니다. 요청값은 Pydantic 모델로 검사해서 없는 학과는 404, 형식이 틀린 값은 422로 돌려보냅니다.</p><div class="files"><details class="file" data-lang="python" data-src="../code/laptop/backend/app/main.py.txt"><summary><span class="fn">main.py</span><span class="fp">backend/app</span><span class="fl">65줄</span><a class="gh" href="https://github.com/euna0428/Python_laptop_recommender_project/blob/main/backend/app/main.py" rel="noopener" target="_blank">GitHub ↗</a></summary><div class="fbody"><div class="loading">코드를 불러오는 중…</div></div></details></div></article></section>
 <section class="ds" id="res"><h2>성과와 배운 점</h2><ul class="nums rv"><li><b><span class="cnt" data-to="7227">7,227</span></b><span>추천 규칙 동작 검증</span></li><li><b><span class="cnt" data-to="4">4</span></b><span>FastAPI API</span></li><li><b><span class="cnt" data-to="5">5</span></b><span>단계 입력 화면</span></li></ul><div class="prose rv"><p>바꾸면 안 되는 범위를 먼저 정해 두어, 웹 전환 뒤에도 점수가 같은지 7,227건으로 바로 대조할 수 있었습니다.</p></div>
-<nav class="pn"><a class="nx" href="spendmate.html"><small>다음</small>지출메이트</a></nav></section>
+<nav class="pn"><a href="certsniper.html"><small>이전</small>저격증</a><a class="nx" href="spendmate.html"><small>다음</small>지출메이트</a></nav></section>
 </div>
 </main>
 <footer class="gf"><div class="wrap"><b>이은아</b><a href="https://github.com/euna0428" rel="noopener" target="_blank">GitHub</a><span>© 2026</span></div></footer>

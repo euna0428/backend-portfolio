@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>저격증 · 이은아 포트폴리오</title>
+<meta content="이은아 · 신입 백엔드 개발자 포트폴리오. 저격증, 노트북 추천, 지출메이트, RoadSafe 네 프로젝트에서 직접 만든 서버 기능과 코드를 정리했습니다." name="description"/>
+<meta content="저격증 · 이은아" property="og:title"/>
+<meta content="이은아 · 신입 백엔드 개발자 포트폴리오. 저격증, 노트북 추천, 지출메이트, RoadSafe 네 프로젝트에서 직접 만든 서버 기능과 코드를 정리했습니다." property="og:description"/>
+<meta content="../images/og.jpg" property="og:image"/>
+<meta content="website" property="og:type"/>
+<meta content="#ffffff" name="theme-color"/>
+<link href="../images/favicon.png" rel="icon"/>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
+<link href="../css/site4.css" rel="stylesheet"/>
+<link href="../vendor/atom-one-dark.min.css" rel="stylesheet"/>
+</head>
+<body class="detail">
+<header class="gtop" id="gtop">
+<div class="gh-in">
+<a class="brand" href="../index.html">이은아</a>
+<nav aria-label="섹션 이동" class="gnav"><a href="../index.html#profile">소개</a><a href="../index.html#can">문제 해결</a><a href="../index.html#skills">기술</a><a href="../index.html#projects">프로젝트</a></nav>
+<div class="gact"><a class="ghlink" data-cur="ext" href="https://github.com/euna0428" rel="noopener" target="_blank"><img alt="" class="ghi" height="20" src="../vendor/icons/github.svg" width="20"/>GitHub</a></div>
+</div>
+</header>
+<main class="dp">
+<section class="dh"><div class="wrap">
+<a class="back" href="../index.html#projects">프로젝트 목록</a>
+<div class="dtitle"><h1>전공 맞춤 국가자격증 추천과 학습 관리 웹서비스</h1><p class="dmeta">팀 프로젝트 · 5인 팀 · PL<span>2026.08 ~ 2026.12</span></p></div>
+<p class="htag"><span style="--c:#d9650b"><img alt="" height="16" src="../vendor/icons/java.svg" width="16"/>#Java</span><span style="--c:#3f8a2a"><img alt="" height="16" src="../vendor/icons/springboot.svg" width="16"/>#Spring Boot</span><span style="--c:#3f8a2a"><img alt="" height="16" src="../vendor/icons/spring.svg" width="16"/>#Spring Data JPA</span><span style="--c:#00758f"><img alt="" height="16" src="../vendor/icons/mysql.svg" width="16"/>#MySQL</span><span style="--c:#111111"><img alt="" height="16" src="../vendor/icons/jsonwebtokens.svg" width="16"/>#JWT</span><span style="--c:#0f8fb8"><img alt="" height="16" src="../vendor/icons/react.svg" width="16"/>#React</span><span style="--c:#3776ab"><img alt="" height="16" src="../vendor/icons/python.svg" width="16"/>#Python</span><span style="--c:#2088ff"><img alt="" height="16" src="../vendor/icons/githubactions.svg" width="16"/>#GitHub Actions</span><span style="--c:#e8730c"><img alt="" height="16" src="../vendor/icons/cloudflarepages.svg" width="16"/>#Cloudflare Pages</span></p>
+<div class="acts"><a class="pill dark" href="https://github.com/euna0428/cert-sniper" rel="noopener" target="_blank">GitHub 저장소 (배포 버전)</a><a class="pill line" href="https://github.com/team-ap-cert-sniper/cert-sniper" rel="noopener" target="_blank">팀 저장소</a><a class="pill line" href="https://different-backpack-ff2.notion.site/_-_-ff73ad9686ce83fc945081bf612e6f2f" rel="noopener" target="_blank">기술 문서 (Notion)</a></div>
+</div></section>
+<div class="dtabs"><div class="wrap"><a href="#ov">개요</a><a href="#role">내가 한 일</a><a href="#demo">시연 화면</a><a href="#bg">배경과 문제</a><a href="#dec">기술적 의사결정</a><a href="#ai">AI에 건 조건</a><a href="#code">핵심 코드</a><a href="#res">성과와 배운 점</a></div></div>
+<div class="wrap">
+<section class="ds" id="ov"><h2>개요</h2><ul class="sum big rv"><li>전공과 학년으로 지금 준비할 수 있는 국가자격증 5개를 추천하고, 시험일정·합격률·응시 트렌드를 한 화면에서 보여 주는 웹서비스입니다.</li></ul>
+<dl class="meta rv"><div><dt>기간</dt><dd>2026.08 ~ 2026.12</dd></div><div><dt>구분</dt><dd>팀 프로젝트</dd></div><div><dt>인원</dt><dd>5명</dd></div><div><dt>역할</dt><dd>PL · 자격증 추천·상세 · 배포</dd></div></dl></section>
+<section class="ds" id="role"><h2>내가 한 일</h2><div class="rv"><div class="mo solo"><div><h4>한 일</h4><ul><li>추진 계획서, 기능 명세서(48개 기능), 플로우차트 작성</li><li>팀 공용 DB 설계, 테이블을 54개에서 31개로 정리</li><li>Q-Net 자격증 613종과 학과-자격증 연결 41,707건 데이터 구성</li><li>자격증 추천 REST API: 학과·학부·계열·직무 분류 4단계로 후보를 모아 5개 선정</li><li>자격증 상세 REST API와 화면: 탐색 필터, 시험일정, 연도별 합격률 차트</li><li>Java로 옮긴 추천 결과를 Python 결과와 비교하는 테스트, PR마다 GitHub Actions 검사 3종 실행</li><li>기준 데이터 메모리 캐시와 로그인 회원 캐시로 공용 DB 응답 시간 단축</li><li>개인 저장소에서 Cloudflare Pages 배포, <code>/api</code> 요청 전달 함수 작성</li><li>GitHub 저장소·main 브랜치 관리, 브랜치 보호 규칙 설정, PR 21건 리뷰·병합</li></ul></div></div></div><div class="docl rv"><b>직접 작성한 문서와 코드</b><span><a href="https://different-backpack-ff2.notion.site/_-_-ff73ad9686ce83fc945081bf612e6f2f" rel="noopener" target="_blank">개인 기술 문서 (Notion)</a><a href="https://github.com/euna0428/cert-sniper" rel="noopener" target="_blank">배포 코드 (개인 저장소)</a><a href="https://github.com/team-ap-cert-sniper/cert-sniper" rel="noopener" target="_blank">팀 저장소</a></span></div></section>
+<section class="ds" id="demo"><h2>시연 화면</h2><div class="demo rv">
+<div class="dv"><video controls="" data-auto="" muted="" playsinline="" poster="../images/poster_cs.jpg" preload="metadata" src="../media/cs_demo.mp4"></video></div>
+<aside class="chap"><ol><li><button data-t="0.2" type="button"><span>전공 맞춤 추천 카드</span><em>0:00</em></button></li><li><button data-t="4.0" type="button"><span>카드 넘기기</span><em>0:04</em></button></li><li><button data-t="9.0" type="button"><span>추천 근거 보기</span><em>0:09</em></button></li><li><button data-t="11.0" type="button"><span>찜하기</span><em>0:11</em></button></li><li><button data-t="14.4" type="button"><span>종목 검색</span><em>0:14</em></button></li><li><button data-t="18.4" type="button"><span>자격증 소개·취득 방법</span><em>0:18</em></button></li><li><button data-t="21.5" type="button"><span>시험일정</span><em>0:21</em></button></li><li><button data-t="26.4" type="button"><span>연도별 검정 현황</span><em>0:26</em></button></li><li><button data-t="27.5" type="button"><span>합격률 추이</span><em>0:27</em></button></li></ol></aside>
+</div><div class="shots"><figure class="shot rv"><img alt="전공 맞춤 추천 카드" data-zoom="" loading="lazy" src="../images/cs_reco.jpg"/><figcaption>전공 맞춤 추천 카드</figcaption></figure><figure class="shot rv"><img alt="추천 근거" data-zoom="" loading="lazy" src="../images/cs_reco_score.jpg"/><figcaption>추천 근거</figcaption></figure><figure class="shot rv"><img alt="종목 검색" data-zoom="" loading="lazy" src="../images/cs_search.jpg"/><figcaption>종목 검색</figcaption></figure><figure class="shot rv"><img alt="자격증 소개·취득 방법" data-zoom="" loading="lazy" src="../images/cs_detail.jpg"/><figcaption>자격증 소개·취득 방법</figcaption></figure><figure class="shot rv"><img alt="시험일정" data-zoom="" loading="lazy" src="../images/cs_schedule.jpg"/><figcaption>시험일정</figcaption></figure><figure class="shot rv"><img alt="연도별 검정 현황" data-zoom="" loading="lazy" src="../images/cs_chart.jpg"/><figcaption>연도별 검정 현황</figcaption></figure></div></section>
+<section class="ds" id="bg"><h2>배경과 문제</h2><div class="prose rv"><p>국가자격만 613종이라 내 학과에 맞는 자격증을 찾기 어렵고, 응시자격은 학제와 학년마다 달라 지금 시험을 볼 수 있는지도 알기 어려웠습니다. 시험일정과 합격률은 Q-Net 여기저기에 흩어져 있었습니다.</p><p>페이지 개발 기간은 약 열흘이었습니다. 5명이 DB를 각자 맞추거나 API 이름을 정하는 데 시간을 쓰지 않도록, 공용 DB와 API 73개의 주소·입력·반환값을 먼저 정해 두고 개발을 시작했습니다.</p></div></section>
+<section class="ds" id="dec"><h2>기술적 의사결정</h2><article class="case rv"><h3>추천 로직을 Python으로 먼저 만들고 Java로 옮기기</h3><p class="when">2026.11 ~ 2026.12</p>
+<dl class="cdl"><dt>상황</dt><dd><p>추천 규칙은 개발 도중에도 여러 번 바뀌었습니다. 백엔드로 옮긴 뒤 한쪽만 고치면 화면에서는 차이를 알아채기 어려웠습니다.</p></dd><dt>비교한 방법</dt><dd><ul><li>Java에서 바로 만들기: 규칙을 바꿀 때마다 결과가 맞는지 사람이 화면을 보고 확인해야 함</li><li>Python으로 먼저 완성해 정답 결과를 고정하고, Java 테스트가 그 결과를 그대로 읽어 비교: 규칙을 바꾸면 테스트가 바로 알려 줌</li></ul></dd><dt>결정</dt><dd><p>두 번째 방법을 골랐습니다. Python 정답 결과(전공 맞춤 추천, 조건 선택 추천, 시험일정 상태, 자격증 상세)를 Java 테스트가 직접 읽어 비교하게 했습니다.</p></dd><dt>결과</dt><dd><p>추천 규칙을 두 번 크게 바꾸는 동안 두 결과가 다른 채로 병합된 적이 없었고, 마지막 규칙 변경 뒤 174,032건을 비교해 차이가 0건이었습니다.</p></dd></dl><p class="more"><a href="s-cert.html#r1">전체 과정 보기</a></p></article>
+<article class="case rv"><h3>계정을 나눌 수 없는 공용 DB의 변경 관리</h3><p class="when">2026.11 ~ 2026.12</p>
+<dl class="cdl"><dt>상황</dt><dd><p>처음에는 Docker와 Flyway로 각자 DB를 띄웠지만, 팀 공용 MySQL 서버로 옮긴 뒤에는 계정을 하나만 쓸 수 있어 권한을 나눌 수 없었습니다.</p></dd><dt>결정</dt><dd><ul><li>구조 변경은 DB 관리자인 제가 버전 번호를 붙인 SQL 파일로만 적용</li><li>어떤 파일을 적용했고 무엇을 다시 실행할 수 있는지 기록</li><li>서비스 데이터는 적재 후 테이블마다 원본과 건수를 비교</li></ul></dd><dt>결과</dt><dd><p>5명이 같은 구조와 같은 데이터로 개발했고, 기준 데이터를 서비스 기간 동안 바꾸지 않기로 정해 메모리 캐시를 쓸 수 있었습니다.</p></dd></dl><p class="more"><a href="s-cert.html#r2">속도 개선 과정 보기</a></p></article>
+<article class="case rv"><h3>Cloudflare Pages 배포와 <code>/api</code> 요청 전달</h3><p class="when">2026.12</p>
+<dl class="cdl"><dt>상황</dt><dd><p>프론트는 Cloudflare Pages, 백엔드는 공용 DB에 연결된 제 PC 서버를 ngrok으로 열어 주소가 서로 달랐습니다.</p></dd><dt>비교한 방법</dt><dd><ul><li>항상 켜 둔 PC에 Cloudflare Tunnel 구성</li><li>Pages와 ngrok을 쓰고, Pages Functions가 <code>/api</code> 요청을 백엔드로 넘김: 비용 없이 바로 시연 가능</li></ul></dd><dt>결정</dt><dd><p>두 번째 방법을 골랐습니다. 팀 저장소는 건드리지 않고 개인 저장소에서 배포 설정을 더했습니다.</p></dd><dt>결과</dt><dd><p>화면과 같은 주소로 요청해서 CORS 설정 없이 동작했고, 백엔드 주소는 코드를 고치지 않고 환경 변수로 바꿀 수 있게 됐습니다.</p></dd></dl><p class="more"><a href="s-cert.html#r3">전체 과정 보기</a></p></article></section>
+<section class="ds" id="ai"><h2>AI에 건 조건</h2><div class="aprompt rv"><ul><li><span class="ak">확인 전 커밋 금지</span><span class="aq">로컬에서 컴파일·실행·테스트 확인이 끝나기 전에는 커밋하거나 push하지 않는다.</span><span class="ar">Python·Java 결과가 다른 채로 병합된 적 없음</span></li><li><span class="ak">판단이 바뀌면 이유부터</span><span class="aq">이전 판단을 바꿀 때는 바뀐 이유를 먼저 설명하고, 결정은 내가 한다.</span><span class="ar">Flyway 도입 여부를 이유 확인 후 결정</span></li><li><span class="ak">비밀값 분리</span><span class="aq">API 키·메일 앱 비밀번호·JWT 비밀키는 채팅, 문서, PR에 쓰지 않는다.</span><span class="ar">저장소에는 <code>.env.example</code> 키 목록만 커밋</span></li></ul></div></section>
+<section class="ds" id="code"><h2>핵심 코드</h2><article class="feat rv" id="f-reco"><header><h3>추천 5개 고르기</h3><span class="fc">RecommendationService.java</span></header><p>단계순으로 정렬된 후보에서 5개를 고릅니다. 내 학과 단계는 그대로 넣고, 그 뒤 단계는 전공과 다른 직무 분류를 한 분류에 2개까지만 넣습니다. 모자라면 남은 후보로 채웁니다.</p><div class="cb"><div class="cbh"><b>RecommendationService.java · 5개 고르기</b><span class="ln">L283–307</span><a href="https://github.com/team-ap-cert-sniper/cert-sniper/blob/develop/backend/src/main/java/com/certsniper/recommendation/service/RecommendationService.java#L283-L307" rel="noopener" target="_blank">GitHub ↗</a></div><pre><code class="language-java">    private static List&lt;Scored&gt; diverse(List&lt;Scored&gt; ranked) {
+        List&lt;Scored&gt; picked = new ArrayList&lt;&gt;();
+        List&lt;Scored&gt; rest = new ArrayList&lt;&gt;();
+        List&lt;Scored&gt; off = new ArrayList&lt;&gt;();
+        Map&lt;String, Integer&gt; perCategory = new HashMap&lt;&gt;();
+        Set&lt;String&gt; majorCategories = ranked.stream()
+                .filter(s -&gt; s.stage() == 0)
+                .map(s -&gt; Objects.requireNonNullElse(s.qualification().getMdobligfldcd(), ""))
+                .collect(Collectors.toSet());
+        for (Scored s : ranked) {
+            Optional&lt;String&gt; category = category(s.qualification());
+            if (s.stage() == OFF_GROUP_STAGE) {
+                off.add(s);
+            } else if (picked.size() &lt; RESULT_LIMIT &amp;&amp; (s.stage() == 0
+                    || category.map(c -&gt; majorCategories.contains(c)
+                            || perCategory.getOrDefault(c, 0) &lt; CATEGORY_LIMIT).orElse(true))) {
+                picked.add(s);
+                category.ifPresent(c -&gt; perCategory.merge(c, 1, Integer::sum));
+            } else {
+                rest.add(s);
+            }
+        }
+        rest.addAll(off);
+        picked.addAll(rest.subList(0, Math.min(rest.size(), RESULT_LIMIT - picked.size())));
+        return ranked.stream().filter(picked::contains).toList();</code></pre></div></article>
+<article class="feat rv" id="f-cache"><header><h3>로그인 회원 캐시</h3><span class="fc">LoginUserCache.java</span></header><p>요청마다 DB에서 읽던 회원 권한과 상태를 1분 동안 메모리에 둡니다. 회원 정보가 바뀌면 <code>evict</code>로 바로 지워서, 정지된 계정은 다음 요청부터 막힙니다.</p><div class="cb"><div class="cbh"><b>LoginUserCache.java</b><span class="ln">L43–62</span><a href="https://github.com/team-ap-cert-sniper/cert-sniper/blob/develop/backend/src/main/java/com/certsniper/global/security/LoginUserCache.java#L43-L62" rel="noopener" target="_blank">GitHub ↗</a></div><pre><code class="language-java">    public Account get(Long userId) {
+        Instant now = Instant.now();
+        Entry entry = entries.get(userId);
+        if (entry != null &amp;&amp; entry.loadedAt().plus(TTL).isAfter(now)) {
+            return entry.account();
+        }
+        User user = userRepository.findById(userId).orElse(null);
+        if (user == null) {
+            entries.remove(userId);
+            return null;
+        }
+        Account account = new Account(user.getRole(), user.getStatus(), user.getSuspendedUntil());
+        entries.put(userId, new Entry(account, now));
+        return account;
+    }
+
+    /** 회원 정보가 바뀌었을 때 */
+    public void evict(Long userId) {
+        entries.remove(userId);
+    }</code></pre></div></article></section>
+<section class="ds" id="res"><h2>성과와 배운 점</h2><ul class="nums rv"><li><b>3.7%</b><span>전공과 다른 자격 추천 비율 (13.5%에서)</span></li><li><b>6ms</b><span>대학교 목록 응답 (110~200ms에서)</span></li><li><b>0건</b><span>Java·Python 결과 차이 (174,032건 비교)</span></li></ul><div class="prose rv"><p>느리다는 느낌만으로는 원인을 찾기 어려웠습니다. DB를 한 번 다녀오는 시간을 직접 재 보고 나서야 캐시라는 맞는 방법을 고를 수 있었고, 팀원 파트도 응답 시간을 숫자로 보여 주니 수정 요청이 쉽게 전달됐습니다.</p></div>
+<nav class="pn"><a class="nx" href="laptop.html"><small>다음</small>노트북 추천</a></nav></section>
+</div>
+</main>
+<footer class="gf"><div class="wrap"><b>이은아</b><a href="https://github.com/euna0428" rel="noopener" target="_blank">GitHub</a><span>© 2026</span></div></footer>
+<div aria-label="이미지 크게 보기" aria-modal="true" class="lb" id="lb" role="dialog"><figure><img alt="" id="lb-img"/><figcaption id="lb-cap"></figcaption></figure></div>
+<script src="../vendor/highlight.min.js"></script><script src="../vendor/kotlin.min.js"></script>
+<script src="../js/site4.js"></script>
+<script defer="" src="../js/spy.js"></script><script defer="" src="../js/lines.js"></script></body></html>
